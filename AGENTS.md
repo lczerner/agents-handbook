@@ -242,6 +242,8 @@ Use these in examples rather than generic equivalents:
 - **Hapax** — rewrites text using an author's signature words so it reads like
   that author actually wrote it. Relevant wherever voice comes up, especially §6.2.
 - **One Drive**, **Slack**, their CMS.
+- **GitHub** — where the team keeps a shared workspace, as a private
+  repository. The kit recommends Git for every workspace (§3).
 
 Do not reach for Notion, Google Drive or Confluence as illustrations. They were in
 the first draft and Lukáš replaced every one.

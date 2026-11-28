@@ -17,12 +17,31 @@ Keep this open for your first fortnight. Copy, paste, adapt.
 > Read `PROGRESS.md` and `PLAN.md` in `projects/<name>/`. Tell me in five lines where we are and what the next action is. Don't start work yet.
 
 **End of every session - never skip this**
-> Stop here. Update `PROGRESS.md`: status, the single next action, decisions made today with the reason for each, and today's log entry with the files you produced. Write it so someone who wasn't here today could pick it up cold.
+> Stop here. Update `PROGRESS.md`: status, the single next action, decisions made today with the reason for each, and today's log entry with the files you produced. Write it so someone who wasn't here today could pick it up cold. Then commit everything, with a message that says what we did.
 
-**When quality drops mid-session** *(it repeats itself, forgets a decision, contradicts the outline)*
+**When quality drops mid-session** *(it repeats itself, forgets a decision, contradicts the outline, or makes a mistake you have already corrected twice)*
 > Update `PROGRESS.md` with where we are. I'm starting a fresh session.
 
-Then clear the session (`/clear` in Claude Code) and start again.
+Then clear the session (`/clear` in Claude Code) and start again. If it was a repeated mistake, say in the first prompt what went wrong.
+
+---
+
+## Git
+
+**Once, in a new workspace**
+> Put this directory under Git and make a first commit.
+
+**Save a version**
+> Commit this. In the message, say what changed and why.
+
+**Check what the agent did**
+> Show me what changed since the last commit.
+
+**Undo**
+> Put `<file>` back the way it was at the last commit.
+
+**Find out why something changed**
+> What changed in `AGENTS.md` this month, and why? Use the commit history.
 
 ---
 
@@ -69,8 +88,10 @@ Then clear the session (`/clear` in Claude Code) and start again.
 **Draft to a file**
 > Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules.
 
-**Self-review - the one prompt here that improves a draft most**
-> Audit your own draft against `knowledge/voice/house-voice.md` and the channel file. A table: each rule, ✅ or ❌, and the specific fix for each ❌. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Be genuinely critical - a review that finds nothing is a review you didn't do. Then apply every fix and tell me what you changed.
+**Review - the one prompt here that improves a draft most**
+> Start a subagent with a fresh context to review `drafts/<slug>.md` against `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. When the report comes back, decide what to fix: every must-fix unless it is wrong, a should-fix only if you agree it is a real problem, no nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine.
+
+No subagents in your tool? Open a fresh session and ask for the review there.
 
 **Surgical edits**
 > In the draft file: cut section 3, it repeats section 1. Tighten the intro to four sentences. **Leave everything else exactly as it is.**
@@ -127,7 +148,9 @@ Then clear the session (`/clear` in Claude Code) and start again.
 | **"Save it to `<path>`."** | Output in a file, not lost in the terminal |
 | **"Leave everything else exactly as it is."** | Surgical edits instead of a full rewrite |
 | **"Give me three options and recommend one."** | You stay the editor |
-| **"Audit that against `<file>`, rule by rule."** | Real self-correction |
+| **"Have a fresh subagent review it against `<file>`. It only reports."** | A reviewer who didn't write it and changes nothing |
+| **"Commit this, and say why."** | A version you can go back to |
+| **"Show me what changed."** | A diff to check instead of a whole file to reread |
 | **"Ask me before you..."** | A checkpoint where it matters |
 | **"Which file should have prevented that?"** | A system that improves itself |
 | **"Read `<file>` first."** | No guessing |

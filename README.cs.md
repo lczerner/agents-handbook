@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ### Příručka pro lidi, kteří neprogramují
 
-**Verze 0.3.0** - stejné číslo najdete na webu i v PDF, takže poznáte, jestli
+**Verze 0.4.0** - stejné číslo najdete na webu i v PDF, takže poznáte, jestli
 čtete aktuální vydání.
 
 ---
@@ -98,6 +98,14 @@ odpovídá (skills), a napojení na systémy mimo adresář (MCP).
   25 slov" se zkontrolovat dá.
 - **Zadají celou práci najednou.** Vyžádejte si plán, schvalte ho a pak nechte
   běžet jednu fázi po druhé.
+- **Pracují bez Gitu.** Pak nemají jak vrátit změnu, nevidí historii toho, co se
+  změnilo a proč, a nemají rychlý způsob, jak zjistit, co agent právě udělal.
+  Git za vás spouští agent, takže vás jedna uložená verze stojí jednu větu.
+- **Opraví všechno, co kontrola najde.** Kontrolor, kterému řeknete, ať hledá
+  chyby, nějaké vždycky najde. Nechte práci zkontrolovat subagenta s prázdným
+  stolem. Ten jen hlásí a každý nález označí jako must-fix (porušené pravidlo
+  nebo špatný fakt), should-fix (horší, ale bez porušeného pravidla) nebo
+  nitpick (věc vkusu). Pak podle jeho zprávy rozhodněte, co opravit.
 - **Věří číslu, protože zní věrohodně.** Zkontrolujte každou statistiku, citaci,
   datum a jméno, které se dostane do publikovaného textu.
 
@@ -107,7 +115,7 @@ odpovídá (skills), a napojení na systémy mimo adresář (MCP).
 
 - [ ] Nainstalujte si jeden ze čtyř nástrojů a ověřte si, že umí na vašem
       počítači vytvořit soubor ([Než začnete](HANDBOOK.cs.md#než-začnete))
-- [ ] Vytvořte adresář workspace, který bude tým sdílet
+- [ ] Vytvořte adresář workspace a dejte ho do Gitu
 - [ ] Napište `AGENTS.md` (Walkthrough 1 - nechte se od agenta vyzpovídat)
 - [ ] Přidejte `CLAUDE.md` s obsahem `@AGENTS.md`, pokud někdo používá Claude Code
 - [ ] Napište jeden channel file a jeden voice file
@@ -132,12 +140,14 @@ Dvě pravidla, která se nemění:
 
 ## Zdroje
 
-Psáno v srpnu 2026 podle aktuální dokumentace:
+Psáno v srpnu 2026 podle aktuální dokumentace, fakta o nástrojích znovu ověřena
+v listopadu 2026:
 
 - [AGENTS.md](https://agents.md/) - otevřený standard, dnes pod Agentic AI
   Foundation při Linux Foundation
 - [Agent Skills specification](https://agentskills.io/specification) - formát
-  `SKILL.md`, podporovaný 40+ nástroji
+  `SKILL.md`, podporovaný 70+ nástroji, od října 2026 také pod Agentic AI
+  Foundation
 - [Claude Code: quickstart](https://code.claude.com/docs/en/quickstart) ·
   [memory](https://code.claude.com/docs/en/memory) ·
   [skills](https://code.claude.com/docs/en/skills) ·
