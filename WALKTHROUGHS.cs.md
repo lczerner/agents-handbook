@@ -221,7 +221,7 @@ Nové sezení (v Claude Code napište `/clear`). Pak:
 
 > Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we've published a new guide about [any topic you actually cover].
 >
-> After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. Tell me which of its findings are real problems.
+> After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. It only reports, and labels each finding must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Tell me which findings you would fix.
 
 Přečtěte si výstup. Nebude dokonalý. O to jde - **cokoli je na něm špatně, přesně
 vám ukazuje, kterému souboru něco chybí.**
@@ -301,9 +301,9 @@ byste komentovali.
 
 ### Krok 6 - Nechte to zkontrolovat
 
-> Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
+> Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
 >
-> When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that's fine - say so.
+> When the report comes back, decide what to fix. Fix every must-fix, unless it is wrong - then say why. Fix a should-fix only if you agree it is a real problem. Leave the nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine - say so.
 
 Subagent je druhý agent s prázdným stolem. Vidí text a pravidla, ne konverzaci,
 ve které text vznikl, takže nemá důvod dávat autorovi za pravdu. Pokud ho váš
@@ -311,15 +311,16 @@ nástroj spustit neumí (dokumentace Codexu neříká, co jeho subagenti vidí, 
 žádné nemá), otevřete si ve druhém terminálu nové sezení a o kontrolu si řekněte
 tam.
 
-Přečtěte si seznam přeskočených nálezů. Editor jste vy, a když nesouhlasíte
-s tím, že něco přeskočil, řekněte to. Pak se podívejte, co opravy doopravdy
-změnily:
+Kontrolor jen hlásí. Co opravit, rozhoduje ten, kdo psal, a označení nálezů
+mu to rozhodnutí usnadní. Přečtěte si, co agent nechal být. Editor jste vy,
+a když s jeho rozhodnutím nesouhlasíte, řekněte to. Pak se podívejte, co
+opravy doopravdy změnily:
 
 > Show me what changed in the draft since the last commit.
 
 Tenhle krok přináší konzistentně větší zlepšení než jakékoli přepisování promptu.
-Psát a hodnotit jsou dvě různé práce a fungují líp odděleně - když kontroluje
-někdo, kdo u psaní nebyl, a když jeho nálezy někdo posoudí.
+Psát a hodnotit jsou dvě různé práce a fungují líp odděleně: kontroluje
+někdo, kdo u psaní nebyl a jen hlásí, a o opravách rozhoduje ten, kdo psal.
 
 ### Krok 7 - Teď to přečtete vy
 
@@ -487,7 +488,7 @@ v Příloze A příručky najdete, který adresář jich pokryje nejvíc.
 > - YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I'd actually type - write, draft, article, blog post, outline, newsletter.
 > - The body is the procedure, in numbered phases.
 > - Mark with ⏸ every point where you must stop and wait for me.
-> - Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.
+> - Include the review phase: a subagent with a fresh context reviews the draft against the voice file and only reports, labeling each finding must-fix, should-fix or nitpick. You then decide from the report what to fix.
 > - Include every correction I made during the walkthrough as an explicit rule.
 > - Under 200 lines. Push anything long into `references/`.
 

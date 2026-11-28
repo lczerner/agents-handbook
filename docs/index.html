@@ -1344,11 +1344,12 @@ description: Produce a publish-ready article draft from a brief, following our c
 <li>A CSV or JSON export being valid before you hand it to anyone</li>
 </ul>
 <p>Then the skill just says when to run it:</p>
-<pre data-copy="## Phase 6 — Review&#10;First run `scripts/check-copy.py drafts/&lt;slug&gt;.md` and fix everything it&#10;reports. Then hand the judgement pass to a subagent with a fresh context:&#10;it reads the draft against `knowledge/voice/house-voice.md` and the&#10;channel file, and lists what fails."><code class="language-markdown">## Phase 6 — Review
+<pre data-copy="## Phase 6 — Review&#10;First run `scripts/check-copy.py drafts/&lt;slug&gt;.md` and fix everything it&#10;reports. Then hand the judgement pass to a subagent with a fresh context:&#10;it reads the draft against `knowledge/voice/house-voice.md` and the&#10;channel file and reports what fails, each finding labeled must-fix,&#10;should-fix or nitpick. It changes nothing. You decide what to fix."><code class="language-markdown">## Phase 6 — Review
 First run `scripts/check-copy.py drafts/&lt;slug&gt;.md` and fix everything it
 reports. Then hand the judgement pass to a subagent with a fresh context:
 it reads the draft against `knowledge/voice/house-voice.md` and the
-channel file, and lists what fails.
+channel file and reports what fails, each finding labeled must-fix,
+should-fix or nitpick. It changes nothing. You decide what to fix.
 </code></pre>
 <p>That division is the whole point. <strong>The script checks what's countable. You and the agent judge what isn't.</strong> &quot;No sentence over 25 words&quot; belongs in a script. &quot;Does this sound like us&quot; never will.</p>
 <p>You don't have to write the script yourself. Describe the check and ask:</p>
@@ -1365,7 +1366,7 @@ Standard library only, nothing to install.</p>
 <p><strong><code>assets/</code> - fixed files the skill uses.</strong> Outline templates, an approved boilerplate paragraph, a spreadsheet layout. Things to be used as they are, rather than read for guidance.</p>
 <h4>7.4 A real one</h4>
 <p><code>.claude/skills/article-draft/SKILL.md</code>:</p>
-<pre data-copy="---&#10;name: article-draft&#10;description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.&#10;---&#10;&#10;# Article draft&#10;&#10;Work through these phases in order. Stop at each ⏸ and wait for me.&#10;&#10;## Phase 1 — Load context&#10;1. Read the brief.&#10;2. Read `knowledge/channels/&lt;the target channel&gt;.md`.&#10;3. Read `knowledge/voice/house-voice.md`, plus the author file if bylined.&#10;4. Search `knowledge/library/articles/` for anything we&#x27;ve published on&#10;   this topic. List what you found and how this piece differs.&#10;&#10;If the brief doesn&#x27;t name a channel, a target reader, or a length: ask.&#10;Don&#x27;t guess. ⏸&#10;&#10;## Phase 2 — Angle&#10;Propose three angles. For each: the promise to the reader in one sentence,&#10;who it&#x27;s for, why we&#x27;re credible on it, and what evidence we&#x27;d need.&#10;Recommend one and say why. ⏸ Wait for me to choose.&#10;&#10;## Phase 3 — Evidence&#10;Collect what the piece needs: sources with links and publication dates,&#10;approved product claims from `knowledge/entities/products.md`, internal&#10;link targets.&#10;Save to `research.md` in the project directory.&#10;Anything you can&#x27;t source: `[NEEDS SOURCE: ...]`. Never fill a gap with a&#10;plausible-sounding number. ⏸&#10;&#10;## Phase 4 — Outline&#10;H2s with one line on what each section does for the reader, plus the&#10;opening paragraph written in full — the opening sets the voice and is the&#10;cheapest thing to fix now. ⏸&#10;&#10;## Phase 5 — Draft&#10;Write it. Save to `drafts/&lt;slug&gt;.md`. Follow the channel file&#x27;s format&#10;rules exactly.&#10;&#10;## Phase 6 — Review&#10;Start a subagent with a fresh context as the reviewer. Give it only the&#10;draft, `knowledge/voice/house-voice.md` and the channel file. It lists&#10;every rule the draft breaks, quoting the sentence.&#10;&#10;Check specifically: banned words, sentences over 25 words, paragraphs over&#10;three sentences, passive voice, unsourced claims, em dashes.&#10;&#10;Then judge each finding. Fix the ones that are real problems: a broken&#10;rule, a wrong fact, a claim without a source. Skip the rest. Tell me what&#10;you fixed and what you skipped, and why. A review that finds nothing is a&#10;fine result.&#10;&#10;## Phase 7 — Package&#10;Add at the top of the file: three headline options, meta description&#10;(&lt;155 characters), suggested slug, two internal links, one image brief.&#10;Add at the bottom: open questions and every [NEEDS SOURCE] marker,&#10;collected in one list.&#10;&#10;Then tell me: what&#x27;s done, where it is, what you need from me."><code class="language-markdown">---
+<pre data-copy="---&#10;name: article-draft&#10;description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.&#10;---&#10;&#10;# Article draft&#10;&#10;Work through these phases in order. Stop at each ⏸ and wait for me.&#10;&#10;## Phase 1 — Load context&#10;1. Read the brief.&#10;2. Read `knowledge/channels/&lt;the target channel&gt;.md`.&#10;3. Read `knowledge/voice/house-voice.md`, plus the author file if bylined.&#10;4. Search `knowledge/library/articles/` for anything we&#x27;ve published on&#10;   this topic. List what you found and how this piece differs.&#10;&#10;If the brief doesn&#x27;t name a channel, a target reader, or a length: ask.&#10;Don&#x27;t guess. ⏸&#10;&#10;## Phase 2 — Angle&#10;Propose three angles. For each: the promise to the reader in one sentence,&#10;who it&#x27;s for, why we&#x27;re credible on it, and what evidence we&#x27;d need.&#10;Recommend one and say why. ⏸ Wait for me to choose.&#10;&#10;## Phase 3 — Evidence&#10;Collect what the piece needs: sources with links and publication dates,&#10;approved product claims from `knowledge/entities/products.md`, internal&#10;link targets.&#10;Save to `research.md` in the project directory.&#10;Anything you can&#x27;t source: `[NEEDS SOURCE: ...]`. Never fill a gap with a&#10;plausible-sounding number. ⏸&#10;&#10;## Phase 4 — Outline&#10;H2s with one line on what each section does for the reader, plus the&#10;opening paragraph written in full — the opening sets the voice and is the&#10;cheapest thing to fix now. ⏸&#10;&#10;## Phase 5 — Draft&#10;Write it. Save to `drafts/&lt;slug&gt;.md`. Follow the channel file&#x27;s format&#10;rules exactly.&#10;&#10;## Phase 6 — Review&#10;Start a subagent with a fresh context as the reviewer. Give it only the&#10;draft, `knowledge/voice/house-voice.md` and the channel file. The reviewer&#10;reports and changes nothing. For each finding it quotes the sentence,&#10;names the rule, and labels it:&#10;- must-fix: breaks a rule or gets a fact wrong&#10;- should-fix: breaks no rule, but makes the piece worse&#10;- nitpick: a matter of taste&#10;&#10;Check specifically: banned words, sentences over 25 words, paragraphs over&#10;three sentences, passive voice, unsourced claims, em dashes.&#10;&#10;Then decide from the report what to fix. Fix every must-fix, unless it&#10;is wrong, and then say why. Fix a should-fix only if you agree it is a&#10;real problem. Leave the nitpicks. Tell me what you fixed and what you&#10;left, and why. A report with no findings is a fine result.&#10;&#10;## Phase 7 — Package&#10;Add at the top of the file: three headline options, meta description&#10;(&lt;155 characters), suggested slug, two internal links, one image brief.&#10;Add at the bottom: open questions and every [NEEDS SOURCE] marker,&#10;collected in one list.&#10;&#10;Then tell me: what&#x27;s done, where it is, what you need from me."><code class="language-markdown">---
 name: article-draft
 description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.
 ---
@@ -1408,16 +1409,20 @@ rules exactly.
 
 ## Phase 6 — Review
 Start a subagent with a fresh context as the reviewer. Give it only the
-draft, `knowledge/voice/house-voice.md` and the channel file. It lists
-every rule the draft breaks, quoting the sentence.
+draft, `knowledge/voice/house-voice.md` and the channel file. The reviewer
+reports and changes nothing. For each finding it quotes the sentence,
+names the rule, and labels it:
+- must-fix: breaks a rule or gets a fact wrong
+- should-fix: breaks no rule, but makes the piece worse
+- nitpick: a matter of taste
 
 Check specifically: banned words, sentences over 25 words, paragraphs over
 three sentences, passive voice, unsourced claims, em dashes.
 
-Then judge each finding. Fix the ones that are real problems: a broken
-rule, a wrong fact, a claim without a source. Skip the rest. Tell me what
-you fixed and what you skipped, and why. A review that finds nothing is a
-fine result.
+Then decide from the report what to fix. Fix every must-fix, unless it
+is wrong, and then say why. Fix a should-fix only if you agree it is a
+real problem. Leave the nitpicks. Tell me what you fixed and what you
+left, and why. A report with no findings is a fine result.
 
 ## Phase 7 — Package
 Add at the top of the file: three headline options, meta description
@@ -1428,7 +1433,7 @@ collected in one list.
 Then tell me: what's done, where it is, what you need from me.
 </code></pre>
 <p>Phase 6 deserves a note. <strong>Generating and evaluating are different jobs</strong>, and separating them produces better results than asking the agent to &quot;write well&quot; in the first place. But the reviewer should not be the writer. An agent rereading its own draft in the same session still has every reason it wrote each sentence on the desk, and it tends to agree with itself. A <em>subagent</em> - a second agent the first one starts for a single job, with an empty desk - sees only the draft and the rules. Claude Code and opencode start one when you ask for it in plain words. Say &quot;with a fresh context&quot;: Claude Code can also start a <em>fork</em>, a subagent that inherits the whole conversation, and that is exactly what a reviewer must not have. Codex has subagents too, but its docs don't say what they get to see, and pi has none built in. In those two, open a fresh session and ask for the review there.</p>
-<p>The second half matters just as much. A reviewer asked to find problems will always find something, and if you fix every finding, the draft gets worse: hedged, padded, rewritten around complaints that were never real. So the findings get judged before anything is fixed. A broken rule or a claim without a source gets fixed. A matter of taste gets skipped, with a reason. And a review that finds nothing has not failed. Sometimes the draft is fine.</p>
+<p>The second half matters just as much. The reviewer only reports. It changes nothing, and it labels each finding must-fix, should-fix or nitpick. The agent that wrote the draft then decides from that report what to fix, and that decision is the point. A reviewer asked to find problems will always find something, and if every finding gets fixed, the draft gets worse: hedged, padded, rewritten around complaints that were never real. So a must-fix gets fixed unless the writing agent can show it is wrong, a should-fix gets fixed when the writing agent agrees it is real, and a nitpick stays as it is. You get the list of what was left unfixed and why, and you can overrule it. And a review that finds nothing has not failed. Sometimes the draft is fine.</p>
 <p>Build a review phase like this into every skill you write.</p>
 <h4>7.5 Skills worth building first</h4>
 <p>In rough order of payoff for a content team:</p>
@@ -1595,7 +1600,7 @@ Then tell me: what's done, where it is, what you need from me.
 <p><strong>3. Say where the output goes.</strong> <em>&quot;Save to <code>projects/atlas-launch/drafts/announcement.md</code>.&quot;</em> Otherwise you get a wall of text in the terminal that you have to copy somewhere - and you've lost the main advantage of working this way.</p>
 <p><strong>4. Edit in place, don't regenerate.</strong> Once a draft exists, say <em>&quot;in the draft file, tighten section 3 and cut the last paragraph.&quot;</em> Never <em>&quot;here's the draft again, rewrite it.&quot;</em> Iterating on the file keeps everything else stable.</p>
 <p><strong>5. Give it a role and a constraint, not just a task.</strong> <em>&quot;You're the skeptical finance director this proposal has to get past. Read the draft and list every claim you'd challenge.&quot;</em> Role plus constraint beats a bare instruction almost every time.</p>
-<p><strong>6. Have the work reviewed by someone who didn't write it.</strong> <em>&quot;Use a subagent with a fresh context to review the draft against <code>house-voice.md</code>, rule by rule. Then judge its findings: fix the real problems and tell me which ones you skipped and why.&quot;</em> Separating writing from reviewing is the cheapest quality upgrade available - as long as the reviewer comes in fresh, and as long as the findings get judged instead of all fixed. Section 7.4 says why.</p>
+<p><strong>6. Have the work reviewed by someone who didn't write it.</strong> <em>&quot;Use a subagent with a fresh context to review the draft against <code>house-voice.md</code>, rule by rule. It only reports, and labels each finding must-fix, should-fix or nitpick. Then decide from its report what to fix, and tell me what you left and why.&quot;</em> Separating writing from reviewing is the cheapest quality upgrade available - as long as the reviewer comes in fresh, and as long as the findings get judged instead of all fixed. Section 7.4 says why.</p>
 <p><strong>7. Ask for options, then choose.</strong> <em>&quot;Give me three openings with different angles, one line each on why it works.&quot;</em> You get better material and you stay the editor.</p>
 <p><strong>8. File what you correct more than once.</strong> The second time you make the same correction: <em>&quot;Add that to <code>AGENTS.md</code> so it holds from now on.&quot;</em> Corrections that don't get filed will be needed again on Thursday.</p>
 <p><strong>9. Start fresh sessions often.</strong> New topic, new session. A long conversation carries all the earlier turns as clutter. Update the logbook, clear, continue.</p>
@@ -1856,6 +1861,7 @@ Then tell me: what's done, where it is, what you need from me.
 <p><strong>Markdown</strong> - plain text with <code>#</code> for headings and <code>-</code> for bullets. What all these files are written in. That's the whole syntax you need.</p>
 <p><strong>MCP (Model Context Protocol)</strong> - the standard that lets an agent reach systems outside the directory: One Drive, Slack, your CMS.</p>
 <p><strong>MCP server / connector</strong> - one such connection. You install it once.</p>
+<p><strong>Must-fix, should-fix, nitpick</strong> - the three labels a reviewer puts on its findings. Must-fix: breaks a rule or gets a fact wrong. Should-fix: breaks no rule, but makes the work worse. Nitpick: a matter of taste. The agent that did the work decides from them what to fix.</p>
 <p><strong>Model</strong> - the part that produces the text: Claude, GPT, Gemini. Text in, text out, and nothing else. Everything it can do to your files, it does through the harness.</p>
 <p><strong>Plan mode</strong> - a mode in Claude Code, opencode and Codex in which the agent can read and plan, but not edit files until you approve the plan or switch back. Not on by default. Asking for &quot;the plan only&quot; in the prompt does the same job.</p>
 <p><strong>Prompt injection</strong> - when text the agent reads from the outside world contains instructions, and the agent follows them as if you'd typed them. The reason to keep a human between the agent and anything that publishes or sends.</p>
@@ -2040,9 +2046,9 @@ What this is · Who we write for · Where things live · Guardrails (Never / Alw
 <p>Add a line to it whenever you add a file to <code>knowledge/</code>.</p>
 <h4>Step 9 - Prove the whole thing works</h4>
 <p>Fresh session (in Claude Code, type <code>/clear</code>). Then:</p>
-<div class="say" data-copy="Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we&#x27;ve published a new guide about [any topic you actually cover].&#10;&#10;After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. Tell me which of its findings are real problems.">
+<div class="say" data-copy="Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we&#x27;ve published a new guide about [any topic you actually cover].&#10;&#10;After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. It only reports, and labels each finding must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Tell me which findings you would fix.">
 <p>Read <code>AGENTS.md</code> and everything in <code>knowledge/</code>. Then write me a 150-word LinkedIn post announcing that we've published a new guide about [any topic you actually cover].</p>
-<p>After you write it, start a subagent with a fresh context to review the post against <code>knowledge/voice/house-voice.md</code>, rule by rule. Tell me which of its findings are real problems.</p>
+<p>After you write it, start a subagent with a fresh context to review the post against <code>knowledge/voice/house-voice.md</code>, rule by rule. It only reports, and labels each finding must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Tell me which findings you would fix.</p>
 </div>
 <p>Read the output. It won't be perfect. That's the point - <strong>whatever is wrong with it tells you exactly which file is missing something.</strong></p>
 <p>Then close the loop:</p>
@@ -2095,16 +2101,16 @@ What this is · Who we write for · Where things live · Guardrails (Never / Alw
 </div>
 <p>Then leave it alone. Don't read it yet - the next step will fix half of what you'd have commented on.</p>
 <h4>Step 6 - Have it reviewed</h4>
-<div class="say" data-copy="Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.&#10;&#10;When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that&#x27;s fine - say so.">
-<p>Start a subagent with a fresh context to review the draft. Give it only the draft, <code>knowledge/voice/house-voice.md</code> and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.</p>
-<p>When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that's fine - say so.</p>
+<div class="say" data-copy="Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.&#10;&#10;When the report comes back, decide what to fix. Fix every must-fix, unless it is wrong - then say why. Fix a should-fix only if you agree it is a real problem. Leave the nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that&#x27;s fine - say so.">
+<p>Start a subagent with a fresh context to review the draft. Give it only the draft, <code>knowledge/voice/house-voice.md</code> and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.</p>
+<p>When the report comes back, decide what to fix. Fix every must-fix, unless it is wrong - then say why. Fix a should-fix only if you agree it is a real problem. Leave the nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine - say so.</p>
 </div>
 <p>A subagent is a second agent with an empty desk. It sees the draft and the rules, not the conversation that produced them, so it has no reason to agree with the writer. If your tool can't start one (Codex's docs don't say what its subagents see, and pi has none), open a fresh session in a second terminal and ask for the review there.</p>
-<p>Read the list of skipped findings. You are the editor, and if you disagree with a skip, say so. Then check what the fixes actually changed:</p>
+<p>The reviewer only reports. Deciding what to fix is the writer's job, and the labels make that decision quick. Read the list of what was left. You are the editor, and if you disagree with a decision, say so. Then check what the fixes actually changed:</p>
 <div class="say" data-copy="Show me what changed in the draft since the last commit.">
 <p>Show me what changed in the draft since the last commit.</p>
 </div>
-<p>This step consistently produces a bigger improvement than any amount of re-prompting. Generating and judging are different jobs, and they work better done separately - by a reviewer who wasn't there for the writing, with someone judging what it finds.</p>
+<p>This step consistently produces a bigger improvement than any amount of re-prompting. Generating and judging are different jobs, and they work better done separately - by a reviewer who wasn't there for the writing and only reports, and a writer who decides what to fix.</p>
 <h4>Step 7 - Now you read it</h4>
 <p>Open the draft. Edit as an editor, not a prompter - ask for surgical changes, in place:</p>
 <div class="say" data-copy="In the draft file: cut the third section entirely, it repeats section one. Tighten the intro to four sentences. Leave everything else exactly as it is.">
@@ -2237,7 +2243,7 @@ What this is · Who we write for · Where things live · Guardrails (Never / Alw
 </table></div>
 <p>The prompt in the next step says <code>&lt;skills directory&gt;</code>. Put your row from this table there before you send it. If your team uses more than one tool, Appendix A of the handbook says which directory covers most of them.</p>
 <h4>Step 2 - Have it write the skill from what you actually did</h4>
-<div class="say" data-copy="Look back at how we produced the article in `projects/2026-08-guide-article/`, including every correction I made along the way.&#10;&#10;Turn that into a skill at `&lt;skills directory&gt;/article-draft/SKILL.md`.&#10;&#10;Requirements:&#10;- YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I&#x27;d actually type - write, draft, article, blog post, outline, newsletter.&#10;- The body is the procedure, in numbered phases.&#10;- Mark with ⏸ every point where you must stop and wait for me.&#10;- Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.&#10;- Include every correction I made during the walkthrough as an explicit rule.&#10;- Under 200 lines. Push anything long into `references/`.">
+<div class="say" data-copy="Look back at how we produced the article in `projects/2026-08-guide-article/`, including every correction I made along the way.&#10;&#10;Turn that into a skill at `&lt;skills directory&gt;/article-draft/SKILL.md`.&#10;&#10;Requirements:&#10;- YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I&#x27;d actually type - write, draft, article, blog post, outline, newsletter.&#10;- The body is the procedure, in numbered phases.&#10;- Mark with ⏸ every point where you must stop and wait for me.&#10;- Include the review phase: a subagent with a fresh context reviews the draft against the voice file and only reports, labeling each finding must-fix, should-fix or nitpick. You then decide from the report what to fix.&#10;- Include every correction I made during the walkthrough as an explicit rule.&#10;- Under 200 lines. Push anything long into `references/`.">
 <p>Look back at how we produced the article in <code>projects/2026-08-guide-article/</code>, including every correction I made along the way.</p>
 <p>Turn that into a skill at <code>&lt;skills directory&gt;/article-draft/SKILL.md</code>.</p>
 <p>Requirements:</p>
@@ -2245,7 +2251,7 @@ What this is · Who we write for · Where things live · Guardrails (Never / Alw
 <li>YAML frontmatter with <code>name: article-draft</code> and a <code>description</code> that says what it does <strong>and when to use it</strong>, using words I'd actually type - write, draft, article, blog post, outline, newsletter.</li>
 <li>The body is the procedure, in numbered phases.</li>
 <li>Mark with ⏸ every point where you must stop and wait for me.</li>
-<li>Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.</li>
+<li>Include the review phase: a subagent with a fresh context reviews the draft against the voice file and only reports, labeling each finding must-fix, should-fix or nitpick. You then decide from the report what to fix.</li>
 <li>Include every correction I made during the walkthrough as an explicit rule.</li>
 <li>Under 200 lines. Push anything long into <code>references/</code>.</li>
 </ul>
@@ -2399,8 +2405,8 @@ What this is · Who we write for · Where things live · Guardrails (Never / Alw
 <p>Write the full draft to <code>drafts/&lt;slug&gt;.md</code>, following the outline and the channel format rules.</p>
 </div>
 <p><strong>Review - the one prompt here that improves a draft most</strong></p>
-<div class="say" data-copy="Start a subagent with a fresh context to review `drafts/&lt;slug&gt;.md` against `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Then judge each finding: fix the real problems, skip the rest, and tell me which you skipped and why. If it finds nothing, that&#x27;s fine.">
-<p>Start a subagent with a fresh context to review <code>drafts/&lt;slug&gt;.md</code> against <code>knowledge/voice/house-voice.md</code> and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Then judge each finding: fix the real problems, skip the rest, and tell me which you skipped and why. If it finds nothing, that's fine.</p>
+<div class="say" data-copy="Start a subagent with a fresh context to review `drafts/&lt;slug&gt;.md` against `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. When the report comes back, decide what to fix: every must-fix unless it is wrong, a should-fix only if you agree it is a real problem, no nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that&#x27;s fine.">
+<p>Start a subagent with a fresh context to review <code>drafts/&lt;slug&gt;.md</code> against <code>knowledge/voice/house-voice.md</code> and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. When the report comes back, decide what to fix: every must-fix unless it is wrong, a should-fix only if you agree it is a real problem, no nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine.</p>
 </div>
 <p>No subagents in your tool? Open a fresh session and ask for the review there.</p>
 <p><strong>Surgical edits</strong></p>
@@ -2495,8 +2501,8 @@ What this is · Who we write for · Where things live · Guardrails (Never / Alw
 <td>You stay the editor</td>
 </tr>
 <tr>
-<td><strong>&quot;Have a fresh subagent review it against <code>&lt;file&gt;</code>.&quot;</strong></td>
-<td>A reviewer who didn't write it</td>
+<td><strong>&quot;Have a fresh subagent review it against <code>&lt;file&gt;</code>. It only reports.&quot;</strong></td>
+<td>A reviewer who didn't write it and changes nothing</td>
 </tr>
 <tr>
 <td><strong>&quot;Commit this, and say why.&quot;</strong></td>
@@ -3562,11 +3568,12 @@ skutečnosti 163. Není to nedbalost - počítat prostě neumí.
 <li>Validita CSV nebo JSON exportu, než ho někomu předáte</li>
 </ul>
 <p>Skill pak jen řekne, kdy se má spustit:</p>
-<pre data-copy="## Phase 6 — Review&#10;First run `scripts/check-copy.py drafts/&lt;slug&gt;.md` and fix everything it&#10;reports. Then hand the judgement pass to a subagent with a fresh context:&#10;it reads the draft against `knowledge/voice/house-voice.md` and the&#10;channel file, and lists what fails."><code class="language-markdown">## Phase 6 — Review
+<pre data-copy="## Phase 6 — Review&#10;First run `scripts/check-copy.py drafts/&lt;slug&gt;.md` and fix everything it&#10;reports. Then hand the judgement pass to a subagent with a fresh context:&#10;it reads the draft against `knowledge/voice/house-voice.md` and the&#10;channel file and reports what fails, each finding labeled must-fix,&#10;should-fix or nitpick. It changes nothing. You decide what to fix."><code class="language-markdown">## Phase 6 — Review
 First run `scripts/check-copy.py drafts/&lt;slug&gt;.md` and fix everything it
 reports. Then hand the judgement pass to a subagent with a fresh context:
 it reads the draft against `knowledge/voice/house-voice.md` and the
-channel file, and lists what fails.
+channel file and reports what fails, each finding labeled must-fix,
+should-fix or nitpick. It changes nothing. You decide what to fix.
 </code></pre>
 <p>Právě o to rozdělení tu jde. <strong>Skript kontroluje to, co se dá spočítat.
 Vy a agent posuzujete to, co se spočítat nedá.</strong> „Žádná věta nad 25 slov&quot; patří
@@ -3592,7 +3599,7 @@ boilerplate odstavec, rozvržení tabulky. Používají se tak, jak jsou. Nečto
 jako instrukce.</p>
 <h4>7.4 Reálný příklad</h4>
 <p><code>.claude/skills/article-draft/SKILL.md</code>:</p>
-<pre data-copy="---&#10;name: article-draft&#10;description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.&#10;---&#10;&#10;# Article draft&#10;&#10;Work through these phases in order. Stop at each ⏸ and wait for me.&#10;&#10;## Phase 1 — Load context&#10;1. Read the brief.&#10;2. Read `knowledge/channels/&lt;the target channel&gt;.md`.&#10;3. Read `knowledge/voice/house-voice.md`, plus the author file if bylined.&#10;4. Search `knowledge/library/articles/` for anything we&#x27;ve published on&#10;   this topic. List what you found and how this piece differs.&#10;&#10;If the brief doesn&#x27;t name a channel, a target reader, or a length: ask.&#10;Don&#x27;t guess. ⏸&#10;&#10;## Phase 2 — Angle&#10;Propose three angles. For each: the promise to the reader in one sentence,&#10;who it&#x27;s for, why we&#x27;re credible on it, and what evidence we&#x27;d need.&#10;Recommend one and say why. ⏸ Wait for me to choose.&#10;&#10;## Phase 3 — Evidence&#10;Collect what the piece needs: sources with links and publication dates,&#10;approved product claims from `knowledge/entities/products.md`, internal&#10;link targets.&#10;Save to `research.md` in the project directory.&#10;Anything you can&#x27;t source: `[NEEDS SOURCE: ...]`. Never fill a gap with a&#10;plausible-sounding number. ⏸&#10;&#10;## Phase 4 — Outline&#10;H2s with one line on what each section does for the reader, plus the&#10;opening paragraph written in full — the opening sets the voice and is the&#10;cheapest thing to fix now. ⏸&#10;&#10;## Phase 5 — Draft&#10;Write it. Save to `drafts/&lt;slug&gt;.md`. Follow the channel file&#x27;s format&#10;rules exactly.&#10;&#10;## Phase 6 — Review&#10;Start a subagent with a fresh context as the reviewer. Give it only the&#10;draft, `knowledge/voice/house-voice.md` and the channel file. It lists&#10;every rule the draft breaks, quoting the sentence.&#10;&#10;Check specifically: banned words, sentences over 25 words, paragraphs over&#10;three sentences, passive voice, unsourced claims, em dashes.&#10;&#10;Then judge each finding. Fix the ones that are real problems: a broken&#10;rule, a wrong fact, a claim without a source. Skip the rest. Tell me what&#10;you fixed and what you skipped, and why. A review that finds nothing is a&#10;fine result.&#10;&#10;## Phase 7 — Package&#10;Add at the top of the file: three headline options, meta description&#10;(&lt;155 characters), suggested slug, two internal links, one image brief.&#10;Add at the bottom: open questions and every [NEEDS SOURCE] marker,&#10;collected in one list.&#10;&#10;Then tell me: what&#x27;s done, where it is, what you need from me."><code class="language-markdown">---
+<pre data-copy="---&#10;name: article-draft&#10;description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.&#10;---&#10;&#10;# Article draft&#10;&#10;Work through these phases in order. Stop at each ⏸ and wait for me.&#10;&#10;## Phase 1 — Load context&#10;1. Read the brief.&#10;2. Read `knowledge/channels/&lt;the target channel&gt;.md`.&#10;3. Read `knowledge/voice/house-voice.md`, plus the author file if bylined.&#10;4. Search `knowledge/library/articles/` for anything we&#x27;ve published on&#10;   this topic. List what you found and how this piece differs.&#10;&#10;If the brief doesn&#x27;t name a channel, a target reader, or a length: ask.&#10;Don&#x27;t guess. ⏸&#10;&#10;## Phase 2 — Angle&#10;Propose three angles. For each: the promise to the reader in one sentence,&#10;who it&#x27;s for, why we&#x27;re credible on it, and what evidence we&#x27;d need.&#10;Recommend one and say why. ⏸ Wait for me to choose.&#10;&#10;## Phase 3 — Evidence&#10;Collect what the piece needs: sources with links and publication dates,&#10;approved product claims from `knowledge/entities/products.md`, internal&#10;link targets.&#10;Save to `research.md` in the project directory.&#10;Anything you can&#x27;t source: `[NEEDS SOURCE: ...]`. Never fill a gap with a&#10;plausible-sounding number. ⏸&#10;&#10;## Phase 4 — Outline&#10;H2s with one line on what each section does for the reader, plus the&#10;opening paragraph written in full — the opening sets the voice and is the&#10;cheapest thing to fix now. ⏸&#10;&#10;## Phase 5 — Draft&#10;Write it. Save to `drafts/&lt;slug&gt;.md`. Follow the channel file&#x27;s format&#10;rules exactly.&#10;&#10;## Phase 6 — Review&#10;Start a subagent with a fresh context as the reviewer. Give it only the&#10;draft, `knowledge/voice/house-voice.md` and the channel file. The reviewer&#10;reports and changes nothing. For each finding it quotes the sentence,&#10;names the rule, and labels it:&#10;- must-fix: breaks a rule or gets a fact wrong&#10;- should-fix: breaks no rule, but makes the piece worse&#10;- nitpick: a matter of taste&#10;&#10;Check specifically: banned words, sentences over 25 words, paragraphs over&#10;three sentences, passive voice, unsourced claims, em dashes.&#10;&#10;Then decide from the report what to fix. Fix every must-fix, unless it&#10;is wrong, and then say why. Fix a should-fix only if you agree it is a&#10;real problem. Leave the nitpicks. Tell me what you fixed and what you&#10;left, and why. A report with no findings is a fine result.&#10;&#10;## Phase 7 — Package&#10;Add at the top of the file: three headline options, meta description&#10;(&lt;155 characters), suggested slug, two internal links, one image brief.&#10;Add at the bottom: open questions and every [NEEDS SOURCE] marker,&#10;collected in one list.&#10;&#10;Then tell me: what&#x27;s done, where it is, what you need from me."><code class="language-markdown">---
 name: article-draft
 description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.
 ---
@@ -3635,16 +3642,20 @@ rules exactly.
 
 ## Phase 6 — Review
 Start a subagent with a fresh context as the reviewer. Give it only the
-draft, `knowledge/voice/house-voice.md` and the channel file. It lists
-every rule the draft breaks, quoting the sentence.
+draft, `knowledge/voice/house-voice.md` and the channel file. The reviewer
+reports and changes nothing. For each finding it quotes the sentence,
+names the rule, and labels it:
+- must-fix: breaks a rule or gets a fact wrong
+- should-fix: breaks no rule, but makes the piece worse
+- nitpick: a matter of taste
 
 Check specifically: banned words, sentences over 25 words, paragraphs over
 three sentences, passive voice, unsourced claims, em dashes.
 
-Then judge each finding. Fix the ones that are real problems: a broken
-rule, a wrong fact, a claim without a source. Skip the rest. Tell me what
-you fixed and what you skipped, and why. A review that finds nothing is a
-fine result.
+Then decide from the report what to fix. Fix every must-fix, unless it
+is wrong, and then say why. Fix a should-fix only if you agree it is a
+real problem. Leave the nitpicks. Tell me what you fixed and what you
+left, and why. A report with no findings is a fine result.
 
 ## Phase 7 — Package
 Add at the top of the file: three headline options, meta description
@@ -3666,12 +3677,16 @@ Code totiž umí pustit i tzv. <em>fork</em>, subagenta, který zdědí celou ko
 a to je přesně to, co kontrolor mít nesmí. Codex subagenty má taky, jeho
 dokumentace ale neříká, co z konverzace vidí, a pi žádné vestavěné nemá.
 V těch dvou si na kontrolu otevřete nové sezení.</p>
-<p>Druhá polovina je stejně důležitá. Kontrolor, kterému řeknete, ať hledá chyby,
-nějaké vždycky najde. A když opravíte všechno, co našel, text se zhorší: samé
-výhrady, vata, přepisování kvůli výtkám, které nikdy nebyly skutečné. Nálezy se
-proto nejdřív posoudí a teprve pak se opravuje. Porušené pravidlo nebo tvrzení
-bez zdroje se opraví. Věc vkusu se přeskočí, i s důvodem. A kontrola, která nic
-nenajde, neselhala. Někdy je text prostě v pořádku.</p>
+<p>Druhá polovina je stejně důležitá. Kontrolor jen hlásí. Nic neopravuje a každý
+nález označí jako must-fix, should-fix nebo nitpick. Co se opraví, pak podle
+jeho zprávy rozhodne agent, který text psal, a právě o tohle rozhodnutí jde.
+Kontrolor, kterému řeknete, ať hledá chyby, nějaké vždycky najde. A když se
+opraví všechno, co našel, text se zhorší: samé výhrady, vata, přepisování kvůli
+výtkám, které nikdy nebyly skutečné. Must-fix se proto opraví, ledaže
+agent ukáže, že je chybný, should-fix jen tehdy, když s ním agent souhlasí,
+a nitpick zůstane, jak je. Vy dostanete seznam toho, co zůstalo neopravené
+a proč, a můžete rozhodnutí zvrátit.
+A kontrola, která nic nenajde, neselhala. Někdy je text prostě v pořádku.</p>
 <p>Takovou fázi kontroly zabudujte do každého skillu, který napíšete.</p>
 <h4>7.5 Skills, které se vyplatí udělat první</h4>
 <p>Zhruba v pořadí podle přínosu pro obsahový tým:</p>
@@ -3908,8 +3923,9 @@ director this proposal has to get past. Read the draft and list every claim you'
 challenge.&quot;</em> Role plus omezení porazí holou instrukci skoro vždycky.</p>
 <p><strong>6. Nechte práci zkontrolovat někoho, kdo ji nepsal.</strong> <em>„Use a subagent with
 a fresh context to review the draft against <code>house-voice.md</code>, rule by rule.
-Then judge its findings: fix the real problems and tell me which ones you
-skipped and why.&quot;</em> Oddělit psaní od kontroly je nejlevnější způsob, jak zvýšit
+It only reports, and labels each finding must-fix, should-fix or nitpick.
+Then decide from its report what to fix, and tell me what you left and
+why.&quot;</em> Oddělit psaní od kontroly je nejlevnější způsob, jak zvýšit
 kvalitu - pokud kontrolor přijde s čistou hlavou a pokud se jeho nálezy
 posoudí, místo aby se opravily všechny. Proč, vysvětluje sekce 7.4.</p>
 <p><strong>7. Chtějte varianty a pak vybírejte.</strong> <em>„Give me three openings with different
@@ -4265,6 +4281,10 @@ všechny tyhle soubory. To je celá syntaxe, kterou potřebujete.</p>
 <p><strong>MCP (Model Context Protocol)</strong> - standard, který agentovi umožní sáhnout do
 systémů mimo adresář: One Drive, Slack, váš CMS.</p>
 <p><strong>MCP server / konektor</strong> - jedno takové napojení. Instaluje se jednou.</p>
+<p><strong>Must-fix, should-fix, nitpick</strong> - tři označení, která kontrolor dává svým
+nálezům. Must-fix: porušuje pravidlo nebo uvádí špatný fakt. Should-fix: žádné
+pravidlo neporušuje, ale práci zhoršuje. Nitpick: věc vkusu. Co z toho opravit,
+rozhoduje agent, který práci dělal.</p>
 <p><strong>Model</strong> - ta část, která tvoří text: Claude, GPT, Gemini. Text dovnitř, text
 ven, a nic víc. Všechno, co dokáže s vašimi soubory, dělá přes harness.</p>
 <p><strong>Plan mode</strong> - režim v Claude Code, opencode a Codexu, ve kterém agent smí
@@ -4553,9 +4573,9 @@ jen to, co potřebuje, místo aby pokaždé četl celý adresář. Ušetří vá
 <p>Kdykoli přidáte do <code>knowledge/</code> soubor, přidejte sem řádek.</p>
 <h4>Krok 9 - Ověřte, že to celé funguje</h4>
 <p>Nové sezení (v Claude Code napište <code>/clear</code>). Pak:</p>
-<div class="say" data-copy="Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we&#x27;ve published a new guide about [any topic you actually cover].&#10;&#10;After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. Tell me which of its findings are real problems.">
+<div class="say" data-copy="Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we&#x27;ve published a new guide about [any topic you actually cover].&#10;&#10;After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. It only reports, and labels each finding must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Tell me which findings you would fix.">
 <p>Read <code>AGENTS.md</code> and everything in <code>knowledge/</code>. Then write me a 150-word LinkedIn post announcing that we've published a new guide about [any topic you actually cover].</p>
-<p>After you write it, start a subagent with a fresh context to review the post against <code>knowledge/voice/house-voice.md</code>, rule by rule. Tell me which of its findings are real problems.</p>
+<p>After you write it, start a subagent with a fresh context to review the post against <code>knowledge/voice/house-voice.md</code>, rule by rule. It only reports, and labels each finding must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Tell me which findings you would fix.</p>
 </div>
 <p>Přečtěte si výstup. Nebude dokonalý. O to jde - <strong>cokoli je na něm špatně, přesně
 vám ukazuje, kterému souboru něco chybí.</strong></p>
@@ -4619,24 +4639,25 @@ ho předělat. Když sedí úvod, zbytek textu obvykle sedí taky.</p>
 <p>Pak ho nechte být. Ještě si ho nečtěte - další krok opraví polovinu věcí, které
 byste komentovali.</p>
 <h4>Krok 6 - Nechte to zkontrolovat</h4>
-<div class="say" data-copy="Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.&#10;&#10;When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that&#x27;s fine - say so.">
-<p>Start a subagent with a fresh context to review the draft. Give it only the draft, <code>knowledge/voice/house-voice.md</code> and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.</p>
-<p>When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that's fine - say so.</p>
+<div class="say" data-copy="Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.&#10;&#10;When the report comes back, decide what to fix. Fix every must-fix, unless it is wrong - then say why. Fix a should-fix only if you agree it is a real problem. Leave the nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that&#x27;s fine - say so.">
+<p>Start a subagent with a fresh context to review the draft. Give it only the draft, <code>knowledge/voice/house-voice.md</code> and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.</p>
+<p>When the report comes back, decide what to fix. Fix every must-fix, unless it is wrong - then say why. Fix a should-fix only if you agree it is a real problem. Leave the nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine - say so.</p>
 </div>
 <p>Subagent je druhý agent s prázdným stolem. Vidí text a pravidla, ne konverzaci,
 ve které text vznikl, takže nemá důvod dávat autorovi za pravdu. Pokud ho váš
 nástroj spustit neumí (dokumentace Codexu neříká, co jeho subagenti vidí, a pi
 žádné nemá), otevřete si ve druhém terminálu nové sezení a o kontrolu si řekněte
 tam.</p>
-<p>Přečtěte si seznam přeskočených nálezů. Editor jste vy, a když nesouhlasíte
-s tím, že něco přeskočil, řekněte to. Pak se podívejte, co opravy doopravdy
-změnily:</p>
+<p>Kontrolor jen hlásí. Co opravit, rozhoduje ten, kdo psal, a označení nálezů
+mu to rozhodnutí usnadní. Přečtěte si, co agent nechal být. Editor jste vy,
+a když s jeho rozhodnutím nesouhlasíte, řekněte to. Pak se podívejte, co
+opravy doopravdy změnily:</p>
 <div class="say" data-copy="Show me what changed in the draft since the last commit.">
 <p>Show me what changed in the draft since the last commit.</p>
 </div>
 <p>Tenhle krok přináší konzistentně větší zlepšení než jakékoli přepisování promptu.
-Psát a hodnotit jsou dvě různé práce a fungují líp odděleně - když kontroluje
-někdo, kdo u psaní nebyl, a když jeho nálezy někdo posoudí.</p>
+Psát a hodnotit jsou dvě různé práce a fungují líp odděleně: kontroluje
+někdo, kdo u psaní nebyl a jen hlásí, a o opravách rozhoduje ten, kdo psal.</p>
 <h4>Krok 7 - Teď to přečtete vy</h4>
 <p>Otevřete draft. Editujte jako editor, ne jako zadavatel promptů - chtějte
 chirurgické zásahy, přímo v souboru:</p>
@@ -4784,7 +4805,7 @@ funguje stejně všem v týmu.
 řádek pro svůj nástroj z téhle tabulky. Pokud váš tým používá víc nástrojů,
 v Příloze A příručky najdete, který adresář jich pokryje nejvíc.</p>
 <h4>Krok 2 - Nechte ho napsat skill z toho, co jste opravdu dělali</h4>
-<div class="say" data-copy="Look back at how we produced the article in `projects/2026-08-guide-article/`, including every correction I made along the way.&#10;&#10;Turn that into a skill at `&lt;skills directory&gt;/article-draft/SKILL.md`.&#10;&#10;Requirements:&#10;- YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I&#x27;d actually type - write, draft, article, blog post, outline, newsletter.&#10;- The body is the procedure, in numbered phases.&#10;- Mark with ⏸ every point where you must stop and wait for me.&#10;- Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.&#10;- Include every correction I made during the walkthrough as an explicit rule.&#10;- Under 200 lines. Push anything long into `references/`.">
+<div class="say" data-copy="Look back at how we produced the article in `projects/2026-08-guide-article/`, including every correction I made along the way.&#10;&#10;Turn that into a skill at `&lt;skills directory&gt;/article-draft/SKILL.md`.&#10;&#10;Requirements:&#10;- YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I&#x27;d actually type - write, draft, article, blog post, outline, newsletter.&#10;- The body is the procedure, in numbered phases.&#10;- Mark with ⏸ every point where you must stop and wait for me.&#10;- Include the review phase: a subagent with a fresh context reviews the draft against the voice file and only reports, labeling each finding must-fix, should-fix or nitpick. You then decide from the report what to fix.&#10;- Include every correction I made during the walkthrough as an explicit rule.&#10;- Under 200 lines. Push anything long into `references/`.">
 <p>Look back at how we produced the article in <code>projects/2026-08-guide-article/</code>, including every correction I made along the way.</p>
 <p>Turn that into a skill at <code>&lt;skills directory&gt;/article-draft/SKILL.md</code>.</p>
 <p>Requirements:</p>
@@ -4792,7 +4813,7 @@ v Příloze A příručky najdete, který adresář jich pokryje nejvíc.</p>
 <li>YAML frontmatter with <code>name: article-draft</code> and a <code>description</code> that says what it does <strong>and when to use it</strong>, using words I'd actually type - write, draft, article, blog post, outline, newsletter.</li>
 <li>The body is the procedure, in numbered phases.</li>
 <li>Mark with ⏸ every point where you must stop and wait for me.</li>
-<li>Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.</li>
+<li>Include the review phase: a subagent with a fresh context reviews the draft against the voice file and only reports, labeling each finding must-fix, should-fix or nitpick. You then decide from the report what to fix.</li>
 <li>Include every correction I made during the walkthrough as an explicit rule.</li>
 <li>Under 200 lines. Push anything long into <code>references/</code>.</li>
 </ul>
@@ -4977,8 +4998,8 @@ funguje nejlíp.</p>
 <p>Write the full draft to <code>drafts/&lt;slug&gt;.md</code>, following the outline and the channel format rules.</p>
 </div>
 <p><strong>Kontrola - prompt, který textu pomůže nejvíc</strong></p>
-<div class="say" data-copy="Start a subagent with a fresh context to review `drafts/&lt;slug&gt;.md` against `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Then judge each finding: fix the real problems, skip the rest, and tell me which you skipped and why. If it finds nothing, that&#x27;s fine.">
-<p>Start a subagent with a fresh context to review <code>drafts/&lt;slug&gt;.md</code> against <code>knowledge/voice/house-voice.md</code> and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Then judge each finding: fix the real problems, skip the rest, and tell me which you skipped and why. If it finds nothing, that's fine.</p>
+<div class="say" data-copy="Start a subagent with a fresh context to review `drafts/&lt;slug&gt;.md` against `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. When the report comes back, decide what to fix: every must-fix unless it is wrong, a should-fix only if you agree it is a real problem, no nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that&#x27;s fine.">
+<p>Start a subagent with a fresh context to review <code>drafts/&lt;slug&gt;.md</code> against <code>knowledge/voice/house-voice.md</code> and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. When the report comes back, decide what to fix: every must-fix unless it is wrong, a should-fix only if you agree it is a real problem, no nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine.</p>
 </div>
 <p>Váš nástroj subagenty nemá? Otevřete nové sezení a o kontrolu si řekněte tam.</p>
 <p><strong>Chirurgické úpravy</strong></p>
@@ -5073,8 +5094,8 @@ funguje nejlíp.</p>
 <td>Zůstáváte editorem</td>
 </tr>
 <tr>
-<td><strong>&quot;Have a fresh subagent review it against <code>&lt;file&gt;</code>.&quot;</strong></td>
-<td>Kontrolora, který text nepsal</td>
+<td><strong>&quot;Have a fresh subagent review it against <code>&lt;file&gt;</code>. It only reports.&quot;</strong></td>
+<td>Kontrolora, který text nepsal a nic neopravuje</td>
 </tr>
 <tr>
 <td><strong>&quot;Commit this, and say why.&quot;</strong></td>

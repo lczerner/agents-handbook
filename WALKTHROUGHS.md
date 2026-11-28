@@ -155,7 +155,7 @@ Fresh session (in Claude Code, type `/clear`). Then:
 
 > Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we've published a new guide about [any topic you actually cover].
 >
-> After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. Tell me which of its findings are real problems.
+> After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. It only reports, and labels each finding must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Tell me which findings you would fix.
 
 Read the output. It won't be perfect. That's the point - **whatever is wrong with it tells you exactly which file is missing something.**
 
@@ -224,17 +224,17 @@ Then leave it alone. Don't read it yet - the next step will fix half of what you
 
 ### Step 6 - Have it reviewed
 
-> Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
+> Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
 >
-> When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that's fine - say so.
+> When the report comes back, decide what to fix. Fix every must-fix, unless it is wrong - then say why. Fix a should-fix only if you agree it is a real problem. Leave the nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine - say so.
 
 A subagent is a second agent with an empty desk. It sees the draft and the rules, not the conversation that produced them, so it has no reason to agree with the writer. If your tool can't start one (Codex's docs don't say what its subagents see, and pi has none), open a fresh session in a second terminal and ask for the review there.
 
-Read the list of skipped findings. You are the editor, and if you disagree with a skip, say so. Then check what the fixes actually changed:
+The reviewer only reports. Deciding what to fix is the writer's job, and the labels make that decision quick. Read the list of what was left. You are the editor, and if you disagree with a decision, say so. Then check what the fixes actually changed:
 
 > Show me what changed in the draft since the last commit.
 
-This step consistently produces a bigger improvement than any amount of re-prompting. Generating and judging are different jobs, and they work better done separately - by a reviewer who wasn't there for the writing, with someone judging what it finds.
+This step consistently produces a bigger improvement than any amount of re-prompting. Generating and judging are different jobs, and they work better done separately - by a reviewer who wasn't there for the writing and only reports, and a writer who decides what to fix.
 
 ### Step 7 - Now you read it
 
@@ -387,7 +387,7 @@ The prompt in the next step says `<skills directory>`. Put your row from this ta
 > - YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I'd actually type - write, draft, article, blog post, outline, newsletter.
 > - The body is the procedure, in numbered phases.
 > - Mark with ⏸ every point where you must stop and wait for me.
-> - Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.
+> - Include the review phase: a subagent with a fresh context reviews the draft against the voice file and only reports, labeling each finding must-fix, should-fix or nitpick. You then decide from the report what to fix.
 > - Include every correction I made during the walkthrough as an explicit rule.
 > - Under 200 lines. Push anything long into `references/`.
 

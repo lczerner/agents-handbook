@@ -103,7 +103,9 @@ odpovídá (skills), a napojení na systémy mimo adresář (MCP).
   Git za vás spouští agent, takže vás jedna uložená verze stojí jednu větu.
 - **Opraví všechno, co kontrola najde.** Kontrolor, kterému řeknete, ať hledá
   chyby, nějaké vždycky najde. Nechte práci zkontrolovat subagenta s prázdným
-  stolem a každý nález nejdřív posuďte, než ho opravíte.
+  stolem. Ten jen hlásí a každý nález označí jako must-fix (porušené pravidlo
+  nebo špatný fakt), should-fix (horší, ale bez porušeného pravidla) nebo
+  nitpick (věc vkusu). Pak podle jeho zprávy rozhodněte, co opravit.
 - **Věří číslu, protože zní věrohodně.** Zkontrolujte každou statistiku, citaci,
   datum a jméno, které se dostane do publikovaného textu.
 

@@ -1144,7 +1144,8 @@ Skill pak jen řekne, kdy se má spustit:
 First run `scripts/check-copy.py drafts/<slug>.md` and fix everything it
 reports. Then hand the judgement pass to a subagent with a fresh context:
 it reads the draft against `knowledge/voice/house-voice.md` and the
-channel file, and lists what fails.
+channel file and reports what fails, each finding labeled must-fix,
+should-fix or nitpick. It changes nothing. You decide what to fix.
 ```
 
 Právě o to rozdělení tu jde. **Skript kontroluje to, co se dá spočítat.
@@ -1221,16 +1222,20 @@ rules exactly.
 
 ## Phase 6 — Review
 Start a subagent with a fresh context as the reviewer. Give it only the
-draft, `knowledge/voice/house-voice.md` and the channel file. It lists
-every rule the draft breaks, quoting the sentence.
+draft, `knowledge/voice/house-voice.md` and the channel file. The reviewer
+reports and changes nothing. For each finding it quotes the sentence,
+names the rule, and labels it:
+- must-fix: breaks a rule or gets a fact wrong
+- should-fix: breaks no rule, but makes the piece worse
+- nitpick: a matter of taste
 
 Check specifically: banned words, sentences over 25 words, paragraphs over
 three sentences, passive voice, unsourced claims, em dashes.
 
-Then judge each finding. Fix the ones that are real problems: a broken
-rule, a wrong fact, a claim without a source. Skip the rest. Tell me what
-you fixed and what you skipped, and why. A review that finds nothing is a
-fine result.
+Then decide from the report what to fix. Fix every must-fix, unless it
+is wrong, and then say why. Fix a should-fix only if you agree it is a
+real problem. Leave the nitpicks. Tell me what you fixed and what you
+left, and why. A report with no findings is a fine result.
 
 ## Phase 7 — Package
 Add at the top of the file: three headline options, meta description
@@ -1254,12 +1259,16 @@ a to je přesně to, co kontrolor mít nesmí. Codex subagenty má taky, jeho
 dokumentace ale neříká, co z konverzace vidí, a pi žádné vestavěné nemá.
 V těch dvou si na kontrolu otevřete nové sezení.
 
-Druhá polovina je stejně důležitá. Kontrolor, kterému řeknete, ať hledá chyby,
-nějaké vždycky najde. A když opravíte všechno, co našel, text se zhorší: samé
-výhrady, vata, přepisování kvůli výtkám, které nikdy nebyly skutečné. Nálezy se
-proto nejdřív posoudí a teprve pak se opravuje. Porušené pravidlo nebo tvrzení
-bez zdroje se opraví. Věc vkusu se přeskočí, i s důvodem. A kontrola, která nic
-nenajde, neselhala. Někdy je text prostě v pořádku.
+Druhá polovina je stejně důležitá. Kontrolor jen hlásí. Nic neopravuje a každý
+nález označí jako must-fix, should-fix nebo nitpick. Co se opraví, pak podle
+jeho zprávy rozhodne agent, který text psal, a právě o tohle rozhodnutí jde.
+Kontrolor, kterému řeknete, ať hledá chyby, nějaké vždycky najde. A když se
+opraví všechno, co našel, text se zhorší: samé výhrady, vata, přepisování kvůli
+výtkám, které nikdy nebyly skutečné. Must-fix se proto opraví, ledaže
+agent ukáže, že je chybný, should-fix jen tehdy, když s ním agent souhlasí,
+a nitpick zůstane, jak je. Vy dostanete seznam toho, co zůstalo neopravené
+a proč, a můžete rozhodnutí zvrátit.
+A kontrola, která nic nenajde, neselhala. Někdy je text prostě v pořádku.
 
 Takovou fázi kontroly zabudujte do každého skillu, který napíšete.
 
@@ -1456,8 +1465,9 @@ challenge."* Role plus omezení porazí holou instrukci skoro vždycky.
 
 **6. Nechte práci zkontrolovat někoho, kdo ji nepsal.** *„Use a subagent with
 a fresh context to review the draft against `house-voice.md`, rule by rule.
-Then judge its findings: fix the real problems and tell me which ones you
-skipped and why."* Oddělit psaní od kontroly je nejlevnější způsob, jak zvýšit
+It only reports, and labels each finding must-fix, should-fix or nitpick.
+Then decide from its report what to fix, and tell me what you left and
+why."* Oddělit psaní od kontroly je nejlevnější způsob, jak zvýšit
 kvalitu - pokud kontrolor přijde s čistou hlavou a pokud se jeho nálezy
 posoudí, místo aby se opravily všechny. Proč, vysvětluje sekce 7.4.
 
@@ -1710,6 +1720,11 @@ všechny tyhle soubory. To je celá syntaxe, kterou potřebujete.
 systémů mimo adresář: One Drive, Slack, váš CMS.
 
 **MCP server / konektor** - jedno takové napojení. Instaluje se jednou.
+
+**Must-fix, should-fix, nitpick** - tři označení, která kontrolor dává svým
+nálezům. Must-fix: porušuje pravidlo nebo uvádí špatný fakt. Should-fix: žádné
+pravidlo neporušuje, ale práci zhoršuje. Nitpick: věc vkusu. Co z toho opravit,
+rozhoduje agent, který práci dělal.
 
 **Model** - ta část, která tvoří text: Claude, GPT, Gemini. Text dovnitř, text
 ven, a nic víc. Všechno, co dokáže s vašimi soubory, dělá přes harness.

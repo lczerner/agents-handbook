@@ -96,7 +96,7 @@ Pak sezení vyčistěte (`/clear` v Claude Code) a začněte znovu. Pokud šlo o
 > Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules.
 
 **Kontrola - prompt, který textu pomůže nejvíc**
-> Start a subagent with a fresh context to review `drafts/<slug>.md` against `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Then judge each finding: fix the real problems, skip the rest, and tell me which you skipped and why. If it finds nothing, that's fine.
+> Start a subagent with a fresh context to review `drafts/<slug>.md` against `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. When the report comes back, decide what to fix: every must-fix unless it is wrong, a should-fix only if you agree it is a real problem, no nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine.
 
 Váš nástroj subagenty nemá? Otevřete nové sezení a o kontrolu si řekněte tam.
 
@@ -155,7 +155,7 @@ Váš nástroj subagenty nemá? Otevřete nové sezení a o kontrolu si řeknět
 | **"Save it to `<path>`."** | Výstup v souboru, ne ztracený v terminálu |
 | **"Leave everything else exactly as it is."** | Chirurgické úpravy místo kompletního přepisu |
 | **"Give me three options and recommend one."** | Zůstáváte editorem |
-| **"Have a fresh subagent review it against `<file>`."** | Kontrolora, který text nepsal |
+| **"Have a fresh subagent review it against `<file>`. It only reports."** | Kontrolora, který text nepsal a nic neopravuje |
 | **"Commit this, and say why."** | Verzi, ke které se můžete vrátit |
 | **"Show me what changed."** | Rozdíl ke kontrole místo celého souboru ke čtení |
 | **"Ask me before you..."** | Kontrolní bod tam, kde na tom záleží |

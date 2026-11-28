@@ -89,7 +89,7 @@ Then clear the session (`/clear` in Claude Code) and start again. If it was a re
 > Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules.
 
 **Review - the one prompt here that improves a draft most**
-> Start a subagent with a fresh context to review `drafts/<slug>.md` against `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Then judge each finding: fix the real problems, skip the rest, and tell me which you skipped and why. If it finds nothing, that's fine.
+> Start a subagent with a fresh context to review `drafts/<slug>.md` against `knowledge/voice/house-voice.md` and the channel file. It must not change any file, only report. For each finding it quotes the sentence, names the rule, and labels it must-fix (breaks a rule or gets a fact wrong), should-fix (breaks no rule, but makes it worse) or nitpick (a matter of taste). Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. When the report comes back, decide what to fix: every must-fix unless it is wrong, a should-fix only if you agree it is a real problem, no nitpicks. Then tell me what you fixed and what you left, and why. If the report is empty, that's fine.
 
 No subagents in your tool? Open a fresh session and ask for the review there.
 
@@ -148,7 +148,7 @@ No subagents in your tool? Open a fresh session and ask for the review there.
 | **"Save it to `<path>`."** | Output in a file, not lost in the terminal |
 | **"Leave everything else exactly as it is."** | Surgical edits instead of a full rewrite |
 | **"Give me three options and recommend one."** | You stay the editor |
-| **"Have a fresh subagent review it against `<file>`."** | A reviewer who didn't write it |
+| **"Have a fresh subagent review it against `<file>`. It only reports."** | A reviewer who didn't write it and changes nothing |
 | **"Commit this, and say why."** | A version you can go back to |
 | **"Show me what changed."** | A diff to check instead of a whole file to reread |
 | **"Ask me before you..."** | A checkpoint where it matters |

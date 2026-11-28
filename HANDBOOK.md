@@ -877,7 +877,8 @@ Then the skill just says when to run it:
 First run `scripts/check-copy.py drafts/<slug>.md` and fix everything it
 reports. Then hand the judgement pass to a subagent with a fresh context:
 it reads the draft against `knowledge/voice/house-voice.md` and the
-channel file, and lists what fails.
+channel file and reports what fails, each finding labeled must-fix,
+should-fix or nitpick. It changes nothing. You decide what to fix.
 ```
 
 That division is the whole point. **The script checks what's countable. You and the agent judge what isn't.** "No sentence over 25 words" belongs in a script. "Does this sound like us" never will.
@@ -945,16 +946,20 @@ rules exactly.
 
 ## Phase 6 — Review
 Start a subagent with a fresh context as the reviewer. Give it only the
-draft, `knowledge/voice/house-voice.md` and the channel file. It lists
-every rule the draft breaks, quoting the sentence.
+draft, `knowledge/voice/house-voice.md` and the channel file. The reviewer
+reports and changes nothing. For each finding it quotes the sentence,
+names the rule, and labels it:
+- must-fix: breaks a rule or gets a fact wrong
+- should-fix: breaks no rule, but makes the piece worse
+- nitpick: a matter of taste
 
 Check specifically: banned words, sentences over 25 words, paragraphs over
 three sentences, passive voice, unsourced claims, em dashes.
 
-Then judge each finding. Fix the ones that are real problems: a broken
-rule, a wrong fact, a claim without a source. Skip the rest. Tell me what
-you fixed and what you skipped, and why. A review that finds nothing is a
-fine result.
+Then decide from the report what to fix. Fix every must-fix, unless it
+is wrong, and then say why. Fix a should-fix only if you agree it is a
+real problem. Leave the nitpicks. Tell me what you fixed and what you
+left, and why. A report with no findings is a fine result.
 
 ## Phase 7 — Package
 Add at the top of the file: three headline options, meta description
@@ -967,7 +972,7 @@ Then tell me: what's done, where it is, what you need from me.
 
 Phase 6 deserves a note. **Generating and evaluating are different jobs**, and separating them produces better results than asking the agent to "write well" in the first place. But the reviewer should not be the writer. An agent rereading its own draft in the same session still has every reason it wrote each sentence on the desk, and it tends to agree with itself. A *subagent* - a second agent the first one starts for a single job, with an empty desk - sees only the draft and the rules. Claude Code and opencode start one when you ask for it in plain words. Say "with a fresh context": Claude Code can also start a *fork*, a subagent that inherits the whole conversation, and that is exactly what a reviewer must not have. Codex has subagents too, but its docs don't say what they get to see, and pi has none built in. In those two, open a fresh session and ask for the review there.
 
-The second half matters just as much. A reviewer asked to find problems will always find something, and if you fix every finding, the draft gets worse: hedged, padded, rewritten around complaints that were never real. So the findings get judged before anything is fixed. A broken rule or a claim without a source gets fixed. A matter of taste gets skipped, with a reason. And a review that finds nothing has not failed. Sometimes the draft is fine.
+The second half matters just as much. The reviewer only reports. It changes nothing, and it labels each finding must-fix, should-fix or nitpick. The agent that wrote the draft then decides from that report what to fix, and that decision is the point. A reviewer asked to find problems will always find something, and if every finding gets fixed, the draft gets worse: hedged, padded, rewritten around complaints that were never real. So a must-fix gets fixed unless the writing agent can show it is wrong, a should-fix gets fixed when the writing agent agrees it is real, and a nitpick stays as it is. You get the list of what was left unfixed and why, and you can overrule it. And a review that finds nothing has not failed. Sometimes the draft is fine.
 
 Build a review phase like this into every skill you write.
 
@@ -1094,7 +1099,7 @@ The setup does most of the work. But how you phrase a request still matters. Nin
 
 **5. Give it a role and a constraint, not just a task.** *"You're the skeptical finance director this proposal has to get past. Read the draft and list every claim you'd challenge."* Role plus constraint beats a bare instruction almost every time.
 
-**6. Have the work reviewed by someone who didn't write it.** *"Use a subagent with a fresh context to review the draft against `house-voice.md`, rule by rule. Then judge its findings: fix the real problems and tell me which ones you skipped and why."* Separating writing from reviewing is the cheapest quality upgrade available - as long as the reviewer comes in fresh, and as long as the findings get judged instead of all fixed. Section 7.4 says why.
+**6. Have the work reviewed by someone who didn't write it.** *"Use a subagent with a fresh context to review the draft against `house-voice.md`, rule by rule. It only reports, and labels each finding must-fix, should-fix or nitpick. Then decide from its report what to fix, and tell me what you left and why."* Separating writing from reviewing is the cheapest quality upgrade available - as long as the reviewer comes in fresh, and as long as the findings get judged instead of all fixed. Section 7.4 says why.
 
 **7. Ask for options, then choose.** *"Give me three openings with different angles, one line each on why it works."* You get better material and you stay the editor.
 
@@ -1251,6 +1256,8 @@ Codex's docs don't name a stop key. `Esc` is the one set in its source code.
 **MCP (Model Context Protocol)** - the standard that lets an agent reach systems outside the directory: One Drive, Slack, your CMS.
 
 **MCP server / connector** - one such connection. You install it once.
+
+**Must-fix, should-fix, nitpick** - the three labels a reviewer puts on its findings. Must-fix: breaks a rule or gets a fact wrong. Should-fix: breaks no rule, but makes the work worse. Nitpick: a matter of taste. The agent that did the work decides from them what to fix.
 
 **Model** - the part that produces the text: Claude, GPT, Gemini. Text in, text out, and nothing else. Everything it can do to your files, it does through the harness.
 

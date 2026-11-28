@@ -90,9 +90,10 @@ renaming.
   "confident and warm" produce nothing. Contrast pairs produce a voice.
 - **`PROGRESS.md` records decisions with reasons.** In six weeks someone will ask
   why, and the answer will be there with a date on it.
-- **`article-draft` hands its review to a fresh subagent, then judges the
-  findings.** A reviewer that didn't write the draft has no reason to agree with
-  it, and not everything a reviewer finds is worth fixing.
+- **`article-draft` hands its review to a fresh subagent that only reports.**
+  Each finding comes labeled must-fix, should-fix or nitpick, and the agent that
+  wrote the draft decides what to fix. A reviewer that didn't write the draft has
+  no reason to agree with it, and not everything it finds is worth fixing.
 
 ## License
 

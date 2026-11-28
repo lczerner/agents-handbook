@@ -89,8 +89,9 @@ task matches (skills), and connections to systems outside the directory (MCP).
   why, and no quick way to see what the agent just did. The agent runs Git for
   you, so it costs you one sentence per version.
 - **Fixing everything a review finds.** A reviewer asked for problems always
-  finds some. Have a fresh subagent review the work, then judge each finding
-  before fixing it.
+  finds some. Have a fresh subagent review the work and only report, with each
+  finding labeled must-fix (a broken rule or a wrong fact), should-fix (worse,
+  but no rule broken) or nitpick (taste). Then decide what to fix.
 - **Trusting a number because it sounds right.** Check every statistic, quote,
   date and name that reaches a published page.
 
