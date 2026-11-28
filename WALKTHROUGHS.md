@@ -42,6 +42,12 @@ You should see the directories appear on disk. If it asks permission to create f
 
 **If nothing appeared on disk, stop here.** An answer describing the directories is not the same as the directories existing. Check in Finder or File Explorer, not in the reply. If they are not there, you are not running an agent - go back to [Before you start](HANDBOOK.md#before-you-start).
 
+Then put the workspace under Git, before there is anything in it to lose:
+
+> Put this directory under Git and make a first commit with the message "Empty workspace". Then show me the history.
+
+You should see one commit. From now on, every version you commit can be brought back, and you can always ask the agent what changed since the last one. [Section 3 of the handbook](HANDBOOK.md#3-your-workspace) explains why that matters. If the agent says Git is not installed, ask whoever set up your tool.
+
 ### Step 2 - Let it interview you
 
 Don't write `AGENTS.md` from a blank page. Type this:
@@ -84,9 +90,13 @@ Make sure these two lines are in there, whatever else is:
 - Never publish, post, send, or schedule anything. You draft, a human ships.
 ```
 
+When you're happy with it:
+
+> Commit `AGENTS.md`. In the message, say what the file is for.
+
 ### Step 4 - If you use Claude Code, add one more file
 
-Claude Code reads `CLAUDE.md`, not `AGENTS.md`. Ask for it:
+Recent versions of Claude Code read `AGENTS.md` on their own, but they stop the moment a `CLAUDE.md` appears next to it or in any directory above it. One line makes it work every time. Ask for it:
 
 > Create a `CLAUDE.md` in the project root containing exactly one line: `@AGENTS.md`
 
@@ -145,7 +155,7 @@ Fresh session (in Claude Code, type `/clear`). Then:
 
 > Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we've published a new guide about [any topic you actually cover].
 >
-> After you write it, audit your own post against `knowledge/voice/house-voice.md`, rule by rule, with ✅ or ❌ and a fix for each ❌.
+> After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. Tell me which of its findings are real problems.
 
 Read the output. It won't be perfect. That's the point - **whatever is wrong with it tells you exactly which file is missing something.**
 
@@ -153,7 +163,11 @@ Then close the loop:
 
 > The tone is off in the second paragraph - it sounds like a press release, and we never do that. Add a rule to the right file so this doesn't happen again, and tell me which file you chose and why.
 
-**✅ Done when:** you have `AGENTS.md`, one channel file, a voice file, a product fact sheet, an index, and you've watched the agent follow a rule you wrote.
+Then save the day's work:
+
+> Show me what changed since the last commit. Then commit everything, with a message that lists the files and what each one is for.
+
+**✅ Done when:** you have `AGENTS.md`, one channel file, a voice file, a product fact sheet, an index, all of it committed, and you've watched the agent follow a rule you wrote.
 
 ---
 
@@ -204,21 +218,23 @@ The opening in full is deliberate. It's where voice lives, and it costs nothing 
 
 ### Step 5 - Draft
 
-> Good. Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules.
+> Good. Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules. Then commit it.
 
 Then leave it alone. Don't read it yet - the next step will fix half of what you'd have commented on.
 
-### Step 6 - Make it review itself
+### Step 6 - Have it reviewed
 
-> Now audit your own draft against `knowledge/voice/house-voice.md` and the channel file.
+> Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
 >
-> Produce a table: each rule, ✅ or ❌, and the specific fix for each ❌. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
->
-> Be genuinely critical. A review that finds nothing is a review you didn't do.
->
-> Then apply every fix to the file and tell me what you changed.
+> When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that's fine - say so.
 
-This step consistently produces a bigger improvement than any amount of re-prompting. Generating and judging are different jobs. Doing them separately works better than doing them at once.
+A subagent is a second agent with an empty desk. It sees the draft and the rules, not the conversation that produced them, so it has no reason to agree with the writer. If your tool can't start one (Codex's docs don't say what its subagents see, and pi has none), open a fresh session in a second terminal and ask for the review there.
+
+Read the list of skipped findings. You are the editor, and if you disagree with a skip, say so. Then check what the fixes actually changed:
+
+> Show me what changed in the draft since the last commit.
+
+This step consistently produces a bigger improvement than any amount of re-prompting. Generating and judging are different jobs, and they work better done separately - by a reviewer who wasn't there for the writing, with someone judging what it finds.
 
 ### Step 7 - Now you read it
 
@@ -246,7 +262,9 @@ Then a harder pass:
 
 Do this after every piece for the first month. It is how the workspace gets good.
 
-**✅ Done when:** a draft exists in the directory, every source is checked, and at least one rule got added to a file because of something that went wrong today.
+Then commit the draft and the rule changes together.
+
+**✅ Done when:** a draft exists in the directory, every source is checked, at least one rule got added to a file because of something that went wrong today, and all of it is committed.
 
 ---
 
@@ -294,6 +312,8 @@ This one is deliberately spread over days. The point is to watch the agent pick 
 > **Log** - what you did today, which files you produced, what you learned, open questions
 >
 > Write it so someone who wasn't here today could pick this up cold with no other context.
+>
+> Then commit everything, with a message that says which phase is done.
 
 Then close the tool.
 
@@ -313,7 +333,7 @@ If it's confused or vague, that's diagnostic: `PROGRESS.md` wasn't specific enou
 
 **Step 8.** Same closing ritual. Every time:
 
-> Stop here. Update `PROGRESS.md` - status, next action, decisions with reasons, and today's log entry. Keep the whole file under 100 lines by summarizing older entries.
+> Stop here. Update `PROGRESS.md` - status, next action, decisions with reasons, and today's log entry. Keep the whole file under 100 lines by summarizing older entries. Then commit everything, with a message that says which phase is done.
 
 ### Session 3 - Finish and package
 
@@ -352,10 +372,10 @@ Depends on your tool (see Appendix A of the handbook):
 |---|---|
 | Claude Code | `.claude/skills/` |
 | Codex CLI | `.agents/skills/` |
-| opencode | `.opencode/skills/` |
+| opencode | `.opencode/skills/`, `.claude/skills/` or `.agents/skills/` |
 | pi | `.pi/skills/` or `.agents/skills/` |
 
-The prompt in the next step says `<skills directory>`. Put your row from this table there before you send it.
+The prompt in the next step says `<skills directory>`. Put your row from this table there before you send it. If your team uses more than one tool, Appendix A of the handbook says which directory covers most of them.
 
 ### Step 2 - Have it write the skill from what you actually did
 
@@ -367,7 +387,7 @@ The prompt in the next step says `<skills directory>`. Put your row from this ta
 > - YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I'd actually type - write, draft, article, blog post, outline, newsletter.
 > - The body is the procedure, in numbered phases.
 > - Mark with ⏸ every point where you must stop and wait for me.
-> - Include the self-review phase where you audit your own draft against the voice file with ✅/❌ and fix every ❌.
+> - Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.
 > - Include every correction I made during the walkthrough as an explicit rule.
 > - Under 200 lines. Push anything long into `references/`.
 
@@ -378,17 +398,19 @@ Open `SKILL.md` and look at the `description` line. It is the only part the agen
 ❌ `description: Helps with writing articles.`
 ✅ `description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.`
 
-Also check: `name` is lowercase-with-hyphens, and it **matches the directory name exactly**. That's the most common reason a skill silently doesn't load.
+Also check: `name` is lowercase-with-hyphens, and it **matches the directory name exactly**. The standard requires it, and the tools disagree about which of the two you type to run the skill. Keep them the same and the question never comes up.
 
 ### Step 4 - Test both ways
 
-**Directly** - fresh session, then type `/article-draft` (Claude Code) or `$article-draft` (Codex). opencode has no command for it: type `use the article-draft skill` instead. It should start at Phase 1.
+**Directly** - fresh session, then type `/article-draft` (Claude Code), `$article-draft` (Codex), `@article-draft` (opencode) or `/skill:article-draft` (pi). It should start at Phase 1.
 
 **Automatically** - fresh session, then type something natural:
 
 > I need a blog post about how site diaries actually get filled in.
 
 If the skill was written well, it starts following the procedure without being told. If it doesn't, the `description` is the problem - rewrite it with the words you just used.
+
+Once both work, commit the skill.
 
 ### Step 5 - Now build the rest
 

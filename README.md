@@ -7,7 +7,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ### A training kit for people who don't write code
 
-**Version 0.3.0** - the published page and the PDF editions carry the same
+**Version 0.4.0** - the published page and the PDF editions carry the same
 number, so you can tell whether the copy you are reading is the current one.
 
 This kit teaches a marketing, content or operations team how to use an AI agent -
@@ -85,6 +85,12 @@ task matches (skills), and connections to systems outside the directory (MCP).
   words" is checkable.
 - **Asking for the whole job at once.** Ask for a plan, approve it, then run one
   phase at a time.
+- **Working without Git.** Then there is no undo, no history of what changed and
+  why, and no quick way to see what the agent just did. The agent runs Git for
+  you, so it costs you one sentence per version.
+- **Fixing everything a review finds.** A reviewer asked for problems always
+  finds some. Have a fresh subagent review the work, then judge each finding
+  before fixing it.
 - **Trusting a number because it sounds right.** Check every statistic, quote,
   date and name that reaches a published page.
 
@@ -96,7 +102,7 @@ Your first week, in order:
 
 - [ ] Install one of the four tools, and confirm it can write a file on your
       computer ([Before you start](HANDBOOK.md#before-you-start))
-- [ ] Create a workspace directory your team shares
+- [ ] Create a workspace directory and put it under Git
 - [ ] Write `AGENTS.md` (Walkthrough 1 - let the agent interview you)
 - [ ] Add `CLAUDE.md` containing `@AGENTS.md`, if anyone uses Claude Code
 - [ ] Write one channel file and one voice file
@@ -121,12 +127,14 @@ Two rules that never move:
 
 ## Sources
 
-Written August 2026 against current documentation:
+Written August 2026 against current documentation, tool facts checked again in
+November 2026:
 
 - [AGENTS.md](https://agents.md/) - the open standard, now under the Linux
   Foundation's Agentic AI Foundation
 - [Agent Skills specification](https://agentskills.io/specification) - the
-  `SKILL.md` format, supported by 40+ tools
+  `SKILL.md` format, supported by 70+ tools and since October 2026 also under
+  the Agentic AI Foundation
 - [Claude Code: quickstart](https://code.claude.com/docs/en/quickstart) ·
   [memory](https://code.claude.com/docs/en/memory) ·
   [skills](https://code.claude.com/docs/en/skills) ·

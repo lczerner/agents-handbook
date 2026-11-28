@@ -24,12 +24,31 @@ Prvních čtrnáct dní ho mějte otevřený. Kopírujte, vkládejte, upravujte.
 > Read `PROGRESS.md` and `PLAN.md` in `projects/<name>/`. Tell me in five lines where we are and what the next action is. Don't start work yet.
 
 **Konec každého sezení - tohle nikdy nevynechávejte**
-> Stop here. Update `PROGRESS.md`: status, the single next action, decisions made today with the reason for each, and today's log entry with the files you produced. Write it so someone who wasn't here today could pick it up cold.
+> Stop here. Update `PROGRESS.md`: status, the single next action, decisions made today with the reason for each, and today's log entry with the files you produced. Write it so someone who wasn't here today could pick it up cold. Then commit everything, with a message that says what we did.
 
-**Když se uprostřed sezení zhorší kvalita** *(opakuje se, zapomene rozhodnutí, odporuje osnově)*
+**Když se uprostřed sezení zhorší kvalita** *(opakuje se, zapomene rozhodnutí, odporuje osnově, nebo dělá chybu, kterou jste mu už dvakrát opravili)*
 > Update `PROGRESS.md` with where we are. I'm starting a fresh session.
 
-Pak sezení vyčistěte (`/clear` v Claude Code) a začněte znovu.
+Pak sezení vyčistěte (`/clear` v Claude Code) a začněte znovu. Pokud šlo o opakovanou chybu, napište hned do prvního promptu, co se pokazilo.
+
+---
+
+## Git
+
+**Jednou, v novém workspace**
+> Put this directory under Git and make a first commit.
+
+**Uložit verzi**
+> Commit this. In the message, say what changed and why.
+
+**Zkontrolovat, co agent udělal**
+> Show me what changed since the last commit.
+
+**Vrátit změnu**
+> Put `<file>` back the way it was at the last commit.
+
+**Zjistit, proč se něco změnilo**
+> What changed in `AGENTS.md` this month, and why? Use the commit history.
 
 ---
 
@@ -76,8 +95,10 @@ Pak sezení vyčistěte (`/clear` v Claude Code) a začněte znovu.
 **Draft do souboru**
 > Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules.
 
-**Sebekontrola - prompt, který textu pomůže nejvíc**
-> Audit your own draft against `knowledge/voice/house-voice.md` and the channel file. A table: each rule, ✅ or ❌, and the specific fix for each ❌. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Be genuinely critical - a review that finds nothing is a review you didn't do. Then apply every fix and tell me what you changed.
+**Kontrola - prompt, který textu pomůže nejvíc**
+> Start a subagent with a fresh context to review `drafts/<slug>.md` against `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and unsourced claims. Then judge each finding: fix the real problems, skip the rest, and tell me which you skipped and why. If it finds nothing, that's fine.
+
+Váš nástroj subagenty nemá? Otevřete nové sezení a o kontrolu si řekněte tam.
 
 **Chirurgické úpravy**
 > In the draft file: cut section 3, it repeats section 1. Tighten the intro to four sentences. **Leave everything else exactly as it is.**
@@ -134,7 +155,9 @@ Pak sezení vyčistěte (`/clear` v Claude Code) a začněte znovu.
 | **"Save it to `<path>`."** | Výstup v souboru, ne ztracený v terminálu |
 | **"Leave everything else exactly as it is."** | Chirurgické úpravy místo kompletního přepisu |
 | **"Give me three options and recommend one."** | Zůstáváte editorem |
-| **"Audit that against `<file>`, rule by rule."** | Skutečnou sebekontrolu |
+| **"Have a fresh subagent review it against `<file>`."** | Kontrolora, který text nepsal |
+| **"Commit this, and say why."** | Verzi, ke které se můžete vrátit |
+| **"Show me what changed."** | Rozdíl ke kontrole místo celého souboru ke čtení |
 | **"Ask me before you..."** | Kontrolní bod tam, kde na tom záleží |
 | **"Which file should have prevented that?"** | Systém, který se sám zlepšuje |
 | **"Read `<file>` first."** | Žádné hádání |

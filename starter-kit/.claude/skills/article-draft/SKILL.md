@@ -46,9 +46,11 @@ the cheapest thing to fix now. ⏸
 Write it. Save to `drafts/<slug>.md`. Follow the channel file's format rules
 exactly — length, heading frequency, where the CTA goes.
 
-## Phase 6 — Self-review
-Re-read your own draft against `knowledge/voice/house-voice.md` and the channel
-file. Produce a table: each rule, ✅ or ❌, and the specific fix for each ❌.
+## Phase 6 — Review
+Start a subagent with a fresh context as the reviewer. Give it only the draft,
+`knowledge/voice/house-voice.md` and the channel file. It lists every rule the
+draft breaks, quoting the sentence. If you cannot start a subagent, tell me, and
+I will run the review in a fresh session.
 
 Check specifically:
 - banned words and phrases
@@ -59,8 +61,9 @@ Check specifically:
 - any claim without a source or a `[NEEDS SOURCE]` marker
 - anything that sounds like a vendor rather than a colleague
 
-Be genuinely critical. A review that finds nothing is a review you didn't do.
-Then apply every fix and say what you changed.
+Then judge each finding. Fix the ones that are real problems: a broken rule, a
+wrong fact, a claim without a source. Skip the rest. Tell me what you fixed and
+what you skipped, and why. A review that finds nothing is a fine result.
 
 ## Phase 7 — Package
 Add at the top of the file:

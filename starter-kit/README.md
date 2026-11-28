@@ -72,8 +72,11 @@ directory — the `SKILL.md` files themselves are identical:
 |---|---|
 | Claude Code | `.claude/skills/` |
 | Codex CLI | `.agents/skills/` |
-| opencode | `.opencode/skills/` |
+| opencode | `.opencode/skills/`, `.claude/skills/` or `.agents/skills/` |
 | pi | `.pi/skills/` or `.agents/skills/` |
+
+opencode reads `.claude/skills/` as it is, so Claude Code and opencode need no
+renaming.
 
 ## Things worth noticing
 
@@ -87,8 +90,9 @@ directory — the `SKILL.md` files themselves are identical:
   "confident and warm" produce nothing. Contrast pairs produce a voice.
 - **`PROGRESS.md` records decisions with reasons.** In six weeks someone will ask
   why, and the answer will be there with a date on it.
-- **Every skill has a self-review phase.** Asking the agent to criticise its own
-  work against a written checklist works far better than asking it to write well.
+- **`article-draft` hands its review to a fresh subagent, then judges the
+  findings.** A reviewer that didn't write the draft has no reason to agree with
+  it, and not everything a reviewer finds is worth fixing.
 
 ## License
 

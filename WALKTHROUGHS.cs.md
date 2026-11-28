@@ -75,6 +75,16 @@ Finderu nebo v Průzkumníku souborů, ne v odpovědi. Pokud tam nejsou, nemáte
 spuštěného agenta - vraťte se na
 [Než začnete](HANDBOOK.cs.md#než-začnete).
 
+Pak dejte workspace do Gitu, dřív než v něm bude cokoli, o co můžete přijít:
+
+> Put this directory under Git and make a first commit with the message "Empty workspace". Then show me the history.
+
+Měli byste vidět jednu uloženou verzi. Od teď se dá každá verze, kterou
+uložíte, vrátit a agenta se můžete kdykoli zeptat, co se od té poslední
+změnilo. Proč na tom záleží, vysvětluje
+[sekce 3 příručky](HANDBOOK.cs.md#3-váš-workspace). Pokud agent řekne, že Git
+nainstalovaný není, obraťte se na toho, kdo vám nástroj instaloval.
+
 ### Krok 2 - Nechte se vyzpovídat
 
 Nepište `AGENTS.md` sami od začátku. Napište tohle:
@@ -130,9 +140,15 @@ Ať už tam bude cokoli dalšího, tyhle dva řádky tam musí být:
 - Never publish, post, send, or schedule anything. You draft, a human ships.
 ```
 
+Až budete se souborem spokojení:
+
+> Commit `AGENTS.md`. In the message, say what the file is for.
+
 ### Krok 4 - Pokud používáte Claude Code, přidejte ještě jeden soubor
 
-Claude Code čte `CLAUDE.md`, ne `AGENTS.md`. Vyžádejte si ho:
+Novější verze Claude Code čtou `AGENTS.md` samy, ale přestanou ve chvíli, kdy
+se vedle něj nebo v kterémkoli adresáři nad ním objeví `CLAUDE.md`. Jeden řádek zajistí, že to bude fungovat
+vždycky. Vyžádejte si ho:
 
 > Create a `CLAUDE.md` in the project root containing exactly one line: `@AGENTS.md`
 
@@ -205,7 +221,7 @@ Nové sezení (v Claude Code napište `/clear`). Pak:
 
 > Read `AGENTS.md` and everything in `knowledge/`. Then write me a 150-word LinkedIn post announcing that we've published a new guide about [any topic you actually cover].
 >
-> After you write it, audit your own post against `knowledge/voice/house-voice.md`, rule by rule, with ✅ or ❌ and a fix for each ❌.
+> After you write it, start a subagent with a fresh context to review the post against `knowledge/voice/house-voice.md`, rule by rule. Tell me which of its findings are real problems.
 
 Přečtěte si výstup. Nebude dokonalý. O to jde - **cokoli je na něm špatně, přesně
 vám ukazuje, kterému souboru něco chybí.**
@@ -214,8 +230,13 @@ Pak uzavřete smyčku:
 
 > The tone is off in the second paragraph - it sounds like a press release, and we never do that. Add a rule to the right file so this doesn't happen again, and tell me which file you chose and why.
 
+Nakonec si dnešní práci uložte:
+
+> Show me what changed since the last commit. Then commit everything, with a message that lists the files and what each one is for.
+
 **✅ Hotovo, když** máte `AGENTS.md`, jeden channel file, voice file, product fact
-sheet, index a viděli jste agenta dodržet pravidlo, které jste napsali.
+sheet, index, všechno uložené v Gitu, a viděli jste agenta dodržet pravidlo,
+které jste napsali.
 
 ---
 
@@ -273,23 +294,32 @@ ho předělat. Když sedí úvod, zbytek textu obvykle sedí taky.
 
 ### Krok 5 - Draft
 
-> Good. Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules.
+> Good. Write the full draft to `drafts/<slug>.md`, following the outline and the channel format rules. Then commit it.
 
 Pak ho nechte být. Ještě si ho nečtěte - další krok opraví polovinu věcí, které
 byste komentovali.
 
-### Krok 6 - Ať si to zkontroluje samo
+### Krok 6 - Nechte to zkontrolovat
 
-> Now audit your own draft against `knowledge/voice/house-voice.md` and the channel file.
+> Start a subagent with a fresh context to review the draft. Give it only the draft, `knowledge/voice/house-voice.md` and the channel file. It lists every rule the draft breaks, quoting the sentence. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
 >
-> Produce a table: each rule, ✅ or ❌, and the specific fix for each ❌. Check especially: banned words, sentences over 25 words, paragraphs over three sentences, passive voice, em dashes, and any claim without a source.
->
-> Be genuinely critical. A review that finds nothing is a review you didn't do.
->
-> Then apply every fix to the file and tell me what you changed.
+> When it reports back, judge each finding. Fix the ones that are real problems. Skip the rest and tell me which ones you skipped and why. If it finds nothing, that's fine - say so.
+
+Subagent je druhý agent s prázdným stolem. Vidí text a pravidla, ne konverzaci,
+ve které text vznikl, takže nemá důvod dávat autorovi za pravdu. Pokud ho váš
+nástroj spustit neumí (dokumentace Codexu neříká, co jeho subagenti vidí, a pi
+žádné nemá), otevřete si ve druhém terminálu nové sezení a o kontrolu si řekněte
+tam.
+
+Přečtěte si seznam přeskočených nálezů. Editor jste vy, a když nesouhlasíte
+s tím, že něco přeskočil, řekněte to. Pak se podívejte, co opravy doopravdy
+změnily:
+
+> Show me what changed in the draft since the last commit.
 
 Tenhle krok přináší konzistentně větší zlepšení než jakékoli přepisování promptu.
-Psát a hodnotit jsou dvě různé práce. Dělat je odděleně funguje líp než dohromady.
+Psát a hodnotit jsou dvě různé práce a fungují líp odděleně - když kontroluje
+někdo, kdo u psaní nebyl, a když jeho nálezy někdo posoudí.
 
 ### Krok 7 - Teď to přečtete vy
 
@@ -319,8 +349,11 @@ Pak tvrdší průchod:
 
 Dělejte to první měsíc po každém kusu práce. Právě takhle se workspace zlepšuje.
 
-**✅ Hotovo, když** draft je uložený v adresáři, každý zdroj je ověřený a aspoň
-jedno pravidlo přibylo do některého souboru kvůli tomu, co se dnes pokazilo.
+Pak uložte draft i změny pravidel jako jednu verzi.
+
+**✅ Hotovo, když** draft je uložený v adresáři, každý zdroj je ověřený, aspoň
+jedno pravidlo přibylo do některého souboru kvůli tomu, co se dnes pokazilo,
+a všechno je uložené v Gitu.
 
 ---
 
@@ -371,6 +404,8 @@ směr. Typické opravy:
 > **Log** - what you did today, which files you produced, what you learned, open questions
 >
 > Write it so someone who wasn't here today could pick this up cold with no other context.
+>
+> Then commit everything, with a message that says which phase is done.
 
 Pak nástroj zavřete.
 
@@ -393,7 +428,7 @@ Opravte formát deníku hned teď, dokud je zjevné, co v něm chybělo.
 
 **Krok 8.** Stejný závěrečný rituál. Pokaždé:
 
-> Stop here. Update `PROGRESS.md` - status, next action, decisions with reasons, and today's log entry. Keep the whole file under 100 lines by summarising older entries.
+> Stop here. Update `PROGRESS.md` - status, next action, decisions with reasons, and today's log entry. Keep the whole file under 100 lines by summarizing older entries. Then commit everything, with a message that says which phase is done.
 
 ### Sezení 3 - Dokončit a zabalit
 
@@ -435,11 +470,12 @@ Podle nástroje (viz Příloha A v příručce):
 |---|---|
 | Claude Code | `.claude/skills/` |
 | Codex CLI | `.agents/skills/` |
-| opencode | `.opencode/skills/` |
+| opencode | `.opencode/skills/`, `.claude/skills/` nebo `.agents/skills/` |
 | pi | `.pi/skills/` nebo `.agents/skills/` |
 
 V promptu v dalším kroku je `<skills directory>`. Než ho odešlete, dosaďte tam
-řádek pro svůj nástroj z téhle tabulky.
+řádek pro svůj nástroj z téhle tabulky. Pokud váš tým používá víc nástrojů,
+v Příloze A příručky najdete, který adresář jich pokryje nejvíc.
 
 ### Krok 2 - Nechte ho napsat skill z toho, co jste opravdu dělali
 
@@ -451,7 +487,7 @@ V promptu v dalším kroku je `<skills directory>`. Než ho odešlete, dosaďte 
 > - YAML frontmatter with `name: article-draft` and a `description` that says what it does **and when to use it**, using words I'd actually type - write, draft, article, blog post, outline, newsletter.
 > - The body is the procedure, in numbered phases.
 > - Mark with ⏸ every point where you must stop and wait for me.
-> - Include the self-review phase where you audit your own draft against the voice file with ✅/❌ and fix every ❌.
+> - Include the review phase: a subagent with a fresh context reviews the draft against the voice file, and you judge each finding before fixing anything.
 > - Include every correction I made during the walkthrough as an explicit rule.
 > - Under 200 lines. Push anything long into `references/`.
 
@@ -465,13 +501,15 @@ která byste přirozeně použili.
 ✅ `description: Produce a publish-ready article draft from a brief, following our channel and voice rules. Use when asked to write, draft, or outline a blog post, article, or newsletter piece.`
 
 Zkontrolujte taky, že `name` je malými písmeny s pomlčkami a **přesně odpovídá
-názvu adresáře**. To je nejčastější důvod, proč se skill tiše nenačte.
+názvu adresáře**. Standard to vyžaduje a nástroje se neshodují, které z těch
+dvou jmen se píše, když skill spouštíte. Když jsou stejná, tahle otázka vůbec
+nevznikne.
 
 ### Krok 4 - Otestujte to oběma způsoby
 
-**Přímo** - nové sezení, pak napište `/article-draft` (Claude Code) nebo
-`$article-draft` (Codex). V opencode na to příkaz není: napište místo toho
-`use the article-draft skill`. Měl by začít fází 1.
+**Přímo** - nové sezení, pak napište `/article-draft` (Claude Code),
+`$article-draft` (Codex), `@article-draft` (opencode) nebo
+`/skill:article-draft` (pi). Měl by začít fází 1.
 
 **Automaticky** - nové sezení, pak napište něco přirozeného:
 
@@ -480,6 +518,8 @@ názvu adresáře**. To je nejčastější důvod, proč se skill tiše nenačte
 Pokud je skill napsaný dobře, začne postup dodržovat, aniž byste mu to řekli.
 Pokud ne, problém je v `description` - přepište ho slovy, která jste právě použili.
 
+Až fungují oba způsoby, uložte skill v Gitu.
+
 ### Krok 5 - A teď postavte zbytek
 
 Stejný postup, v pořadí podle přínosu:
@@ -487,8 +527,8 @@ Stejný postup, v pořadí podle přínosu:
 - **`style-check`** - projde libovolný text proti vašim voice souborům, řádek po
   řádku, s opravami. Pusťte ho i na texty psané člověkem.
 - **`campaign-plan`** - postup z cvičení Walkthrough 3.
-- **`repurpose`** - jeden článek na newsletter, pět LinkedIn postů a Instagram
-  carousel, každý ve stylu svého kanálu.
+- **`repurpose`** - jeden článek na newsletter, pět příspěvků na LinkedIn
+  a carousel na Instagram, každý ve stylu svého kanálu.
 - **`brief-intake`** - odmítne pokračovat na vágním zadání, dokud z něj není
   skutečný brief.
 
